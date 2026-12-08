@@ -1,16 +1,48 @@
-# React + Vite
+# RaktSetu Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React interface for the RaktSetu blood-donation mobilisation prototype. See the [project README](../README.md) for the problem, team context and backend setup.
 
-Currently, two official plugins are available:
+## Current behaviour
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application provides donor and organiser views for drives, registration, QR check-in, analytics, reminders and a simulation lab.
 
-## React Compiler
+[src/context/AppContext.jsx](src/context/AppContext.jsx) manages mock records and browser-local persistence. It starts with a demo donor identity. The current context does not connect these actions to the FastAPI backend; role switching is a frontend preview.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
+From this directory:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Use Node.js and npm compatible with the committed Vite version. Open the URL printed by Vite.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Create `dist/` |
+| `npm run preview` | Preview the build |
+| `npm run lint` | Run Oxlint |
+
+## Structure
+
+| Path | Responsibility |
+| --- | --- |
+| [src/App.jsx](src/App.jsx) | Application setup and routes |
+| [src/pages/donor/](src/pages/donor/) | Donor journey |
+| [src/pages/organizer/](src/pages/organizer/) | Organiser tools |
+| [src/layouts/](src/layouts/) | Role-specific layout |
+| [src/context/AppContext.jsx](src/context/AppContext.jsx) | Demo state and actions |
+| [src/data/mockData.js](src/data/mockData.js) | Seed examples |
+| [src/routes/ProtectedRoute.jsx](src/routes/ProtectedRoute.jsx) | Client-side navigation guard |
+
+## Stack
+
+React, Vite, Tailwind CSS, React Router, Recharts, Lucide icons and QR generation/scanning packages.
+
+## Integration plan
+
+Use [the backend route contract](../backend/routes.md) when replacing mock actions with HTTP calls. Handle authentication, validation errors, loading states and permission failures explicitly. Browser storage and route guards do not provide server-side access control.
+
+Verify one complete donor registration and organiser check-in journey against the API before describing the application as integrated.
