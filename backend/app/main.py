@@ -37,4 +37,4 @@ def health():
 
 @app.exception_handler(Exception)
 async def global_handler(request: Request, exc: Exception):
-    return err("INTERNAL_ERROR", str(exc), 500)
+    return err("INTERNAL_ERROR", "An internal error occurred", 500)

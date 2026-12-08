@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.models import Drive, Registration, CheckIn, Donor
 from ..schemas.schemas import CheckInIn
-from ..core.deps import get_current_user
+from ..core.deps import get_current_user, require_drive_owner
 from ..services.audit import log_action
 from ..utils.responses import ok, err
 
@@ -17,9 +17,12 @@ def check_in(
     db: Session = Depends(get_db),
     user: dict = Depends(get_current_user),
 ):
-    drive = db.get(Drive, body.drive_id)
+    drive = require_drive_owner(db, body.drive_id, user)
     if not drive:
         return err("NOT_FOUND", "Drive not found", 404)
+
+    if drive.status != "active":
+        return err("DRIVE_CLOSED", "Drive is closed", 409)
 
     reg = db.query(Registration).filter(
         Registration.drive_id == body.drive_id,

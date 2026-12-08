@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.models import Registration, Donor, Drive, ReminderLog
-from ..core.deps import get_current_user
+from ..core.deps import get_current_user, require_drive_owner
 from ..services.prediction import update_registration_probability
 from ..utils.responses import ok, err
 
@@ -61,7 +61,7 @@ def next_reminder(
     db: Session = Depends(get_db),
     user: dict = Depends(get_current_user),
 ):
-    drive = db.get(Drive, body.drive_id)
+    drive = require_drive_owner(db, body.drive_id, user)
     if not drive:
         return err("NOT_FOUND", "Drive not found", 404)
 
@@ -85,7 +85,7 @@ def next_reminder(
 
     prob = update_registration_probability(db, reg.id)
     db.refresh(reg)
-    hours_left = max(int((drive.date - datetime.now(timezone.utc)).total_seconds() // 3600), 0)
+    hours_left = max(int((drive.date.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds() // 3600), 0)
     arm = pick_arm(reg, prob)
     text = generate_text(arm, donor, drive, donor.preferred_language, hours_left)
 
