@@ -35,6 +35,7 @@ def list_drives(
             continue
         result.append({
             "id": drive.id,
+            "owner_id": drive.owner_id,
             "name": drive.name,
             "date": drive.date.isoformat(),
             "venue": drive.venue,
@@ -101,3 +102,14 @@ def drive_detail(drive_id: int, db: Session = Depends(get_db)):
         "share_url": url,
         "qr_code_base64": qr_base64(url),
     })
+
+
+@router.get("/{drive_id}/registrations")
+def roster(drive_id: int, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    from ..core.deps import require_drive_owner
+    from ..models.models import Donor, CheckIn
+    require_drive_owner(db, drive_id, user)
+    rows = db.query(Registration, Donor).join(Donor, Donor.id == Registration.donor_id).filter(Registration.drive_id == drive_id).all()
+    return ok([{"id": reg.id, "donor_id": donor.id, "name": donor.full_name, "confirmation": reg.confirmation_status,
+                "checked_in": db.query(CheckIn).filter(CheckIn.registration_id == reg.id).first() is not None}
+               for reg, donor in rows])

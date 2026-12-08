@@ -4,7 +4,7 @@ from sqlalchemy import func
 from ..database import get_db
 from ..models.models import Drive, Registration, CheckIn, AuditLog
 from ..schemas.schemas import AuditOut
-from ..core.deps import get_current_user
+from ..core.deps import get_current_user, require_drive_owner
 from ..utils.responses import ok, err
 
 router = APIRouter(prefix="/drives", tags=["dashboard"])
@@ -16,7 +16,7 @@ def dashboard(
     db: Session = Depends(get_db),
     user: dict = Depends(get_current_user),
 ):
-    drive = db.get(Drive, drive_id)
+    drive = require_drive_owner(db, drive_id, user)
     if not drive:
         return err("NOT_FOUND", "Drive not found", 404)
 

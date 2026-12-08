@@ -1,6 +1,7 @@
 import React from 'react';
+import LiveWorkspace from './LiveWorkspace';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider } from './context/AppContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 
 // Layouts
@@ -29,18 +30,6 @@ import RegistrationConfirmed from './pages/donor/RegistrationConfirmed';
 import MyRegistration from './pages/donor/MyRegistration';
 import DonorAssistant from './pages/donor/DonorAssistant';
 
-// Root redirect based on role or login state
-function RootRedirect() {
-  const { user, role } = useApp();
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-  if (role === 'organizer') {
-    return <Navigate to="/organizer" replace />;
-  }
-  return <Navigate to="/donor" replace />;
-}
-
 export default function App() {
   return (
     <AppProvider>
@@ -50,7 +39,8 @@ export default function App() {
           <Route path="/login" element={<Login />} />
 
           {/* Root redirect */}
-          <Route path="/" element={<RootRedirect />} />
+          <Route path="/" element={<LiveWorkspace />} />
+          <Route path="/register/:token" element={<LiveWorkspace />} />
 
           {/* Donor Experience Routes (Protected by role='donor') */}
           <Route

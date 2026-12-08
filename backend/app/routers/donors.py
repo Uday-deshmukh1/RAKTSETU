@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Header, HTTPException
+from typing import Optional
+from ..core.deps import require_donor, token_payload
+from ..core.security import create_access_token
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.models import Drive, Donor, Registration
@@ -10,14 +13,25 @@ router = APIRouter(tags=["donors"])
 
 
 @router.post("/drives/{drive_id}/register")
-def register_donor(drive_id: int, body: DonorRegisterIn, db: Session = Depends(get_db)):
-    drive = db.get(Drive, drive_id)
+def register_donor(drive_id: int, body: DonorRegisterIn, db: Session = Depends(get_db), authorization: Optional[str] = Header(None)):
+    if db.bind.dialect.name == "sqlite":
+        from sqlalchemy import text
+        db.execute(text("BEGIN IMMEDIATE"))
+    drive = db.query(Drive).filter(Drive.id == drive_id).with_for_update().first()
     if not drive:
         return err("NOT_FOUND", "Drive not found", 404)
     if drive.status != "active":
         return err("DRIVE_CLOSED", "This drive is not open for registration", 400)
 
+    if not body.consent_current_drive:
+        return err("CONSENT_REQUIRED", "Current-drive consent is required", 422)
+    if db.query(Registration).filter(Registration.drive_id == drive_id).count() >= drive.target_count:
+        return err("DRIVE_FULL", "No registration places remain", 409)
     donor = db.query(Donor).filter(Donor.phone == body.phone).first()
+    if donor:
+        payload = token_payload(authorization)
+        if payload.get("role") != "donor" or int(payload["sub"]) != donor.id:
+            raise HTTPException(403, "Use the donor session that created this record")
     if not donor:
         donor = Donor(
             full_name=body.full_name,
@@ -59,11 +73,11 @@ def register_donor(drive_id: int, body: DonorRegisterIn, db: Session = Depends(g
         db, "donor.registered", "registration", reg.id, drive_id,
         detail=f"{body.full_name} registered",
     )
-    return ok({"registration_id": reg.id, "donor_id": donor.id, "confirmation_status": reg.confirmation_status}, 201)
+    return ok({"registration_id": reg.id, "donor_id": donor.id, "confirmation_status": reg.confirmation_status, "access_token": create_access_token(str(donor.id), "donor")}, 201)
 
 
 @router.patch("/donors/{donor_id}/consent")
-def update_consent(donor_id: int, body: ConsentPatch, db: Session = Depends(get_db)):
+def update_consent(donor_id: int, body: ConsentPatch, db: Session = Depends(get_db), identity: int = Depends(require_donor)):
     donor = db.get(Donor, donor_id)
     if not donor:
         return err("NOT_FOUND", "Donor not found", 404)
@@ -90,18 +104,19 @@ def update_consent(donor_id: int, body: ConsentPatch, db: Session = Depends(get_
 
 
 @router.post("/donors/{donor_id}/signals")
-def log_signal(donor_id: int, body: SignalIn, db: Session = Depends(get_db)):
+def log_signal(donor_id: int, body: SignalIn, db: Session = Depends(get_db), identity: int = Depends(require_donor)):
     donor = db.get(Donor, donor_id)
     if not donor:
         return err("NOT_FOUND", "Donor not found", 404)
 
-    reg = (
+    query = (
         db.query(Registration)
         .join(Drive, Drive.id == Registration.drive_id)
         .filter(Registration.donor_id == donor_id, Drive.status == "active")
-        .order_by(Registration.created_at.desc())
-        .first()
     )
+    if body.drive_id is not None:
+        query = query.filter(Registration.drive_id == body.drive_id)
+    reg = query.order_by(Registration.created_at.desc()).first()
     if not reg:
         return err("NO_ACTIVE_REGISTRATION", "Donor has no active drive registration", 404)
 
