@@ -39,14 +39,10 @@
   vertical-align: middle;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Tabular figures for telemetry, count-ups, stats */
 .font-tabular,
 .tabular-nums {
   font-feature-settings: 'tnum' 1;
 }
-
-/* Custom elevation tokens from Stitch Design MD */
 .elevation-level-1 {
   box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
 }
@@ -58,8 +54,6 @@
 .elevation-level-3 {
   box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
 }
-
-/* Laser animation in QR scanner */
 @keyframes scanner-laser {
   0% { top: 15%; opacity: 0.8; }
   50% { top: 85%; opacity: 1; }
@@ -75,8 +69,6 @@
   box-shadow: 0 0 10px 2px rgba(2, 132, 199, 0.65);
   animation: scanner-laser 2.5s ease-in-out infinite;
 }
-
-/* Custom thin scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;

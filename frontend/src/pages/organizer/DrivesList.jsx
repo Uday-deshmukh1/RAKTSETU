@@ -1,4 +1,4 @@
-// src/pages/organizer/DrivesList.jsx
+
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -7,7 +7,7 @@ export default function DrivesList() {
   const { drives, setSelectedDriveId } = useApp()
   const navigate = useNavigate()
 
-  const [filterTab, setFilterTab] = useState('ALL') // 'ALL' | 'ACTIVE' | 'UPCOMING'
+  const [filterTab, setFilterTab] = useState('ALL')
   const [searchQuery, setSearchQuery] = useState('')
 
   const filteredDrives = drives.filter((drive) => {
@@ -26,7 +26,7 @@ export default function DrivesList() {
 
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
+      {                 }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Drives</h1>
@@ -44,7 +44,7 @@ export default function DrivesList() {
         </button>
       </div>
 
-      {/* 4 SUMMARY STAT CARDS */}
+      {                          }
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Active Drives</span>
@@ -73,9 +73,9 @@ export default function DrivesList() {
         </div>
       </section>
 
-      {/* SEARCH & FILTER CONTROLS */}
+      {                              }
       <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        {/* Search Input */}
+        {                  }
         <div className="relative w-full sm:w-80">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">
             search
@@ -89,7 +89,7 @@ export default function DrivesList() {
           />
         </div>
 
-        {/* Tab Filter Pills */}
+        {                      }
         <div className="flex items-center gap-1.5 self-start sm:self-auto bg-slate-100 p-1 rounded-lg text-xs">
           <button
             onClick={() => setFilterTab('ALL')}
@@ -118,7 +118,7 @@ export default function DrivesList() {
         </div>
       </div>
 
-      {/* DRIVES LIST CARDS */}
+      {                       }
       <section className="space-y-4">
         {filteredDrives.map((drive) => {
           const mobilizationPct = Math.round((drive.registeredCount / drive.targetUnits) * 100)
@@ -127,7 +127,7 @@ export default function DrivesList() {
               key={drive.id}
               className="bg-white rounded-xl border border-slate-200 shadow-xs hover:shadow-sm transition-all p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
-              {/* Drive Details Column */}
+              {                          }
               <div className="space-y-2.5 max-w-xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
@@ -170,7 +170,7 @@ export default function DrivesList() {
                   </p>
                 </div>
 
-                {/* Priority Phenotypes */}
+                {                         }
                 <div className="flex items-center gap-1.5 pt-1 text-xs">
                   <span className="text-slate-400 font-semibold">Priority Blood Needs:</span>
                   <div className="flex items-center gap-1">
@@ -186,7 +186,7 @@ export default function DrivesList() {
                 </div>
               </div>
 
-              {/* Progress & Target Section */}
+              {                               }
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 lg:border-l lg:border-slate-100 lg:pl-6">
                 <div className="space-y-1.5 w-44">
                   <div className="flex justify-between items-center text-xs">
@@ -208,7 +208,7 @@ export default function DrivesList() {
                   </span>
                 </div>
 
-                {/* Turnout Telemetry Mini Pills */}
+                {                                  }
                 <div className="text-left sm:text-right space-y-1 text-xs">
                   <div>
                     <span className="text-slate-400 block text-[10px] uppercase font-bold">Predicted Turnout</span>
@@ -224,7 +224,7 @@ export default function DrivesList() {
                   </div>
                 </div>
 
-                {/* Actions */}
+                {             }
                 <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => {

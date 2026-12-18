@@ -1,4 +1,4 @@
-// src/pages/Login.jsx
+
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -7,7 +7,7 @@ export default function Login() {
   const { loginAsDonor, loginAsOrganizer } = useApp()
   const navigate = useNavigate()
 
-  const [activeTab, setActiveTab] = useState('donor') // 'donor' | 'organizer'
+  const [activeTab, setActiveTab] = useState('donor')
   const [credential, setCredential] = useState('rahul.sharma@example.com')
   const [password, setPassword] = useState('••••••••')
   const [showPassword, setShowPassword] = useState(false)
@@ -37,10 +37,10 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#f8f9ff] text-[#0b1c30] antialiased">
-      {/* TOP APP BAR / HEADER */}
+      {                          }
       <header className="w-full bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Brand Identity */}
+          {                    }
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-[#0f172a] flex items-center justify-center shadow-sm">
               <span className="material-symbols-outlined text-[#38bdf8] text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -58,7 +58,7 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Right Role Switcher */}
+          {                         }
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#f1f5f9] border border-slate-200">
               <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-pulse"></span>
@@ -78,12 +78,12 @@ export default function Login() {
         </div>
       </header>
 
-      {/* MAIN CANVAS: SPLIT VIEW */}
+      {                             }
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          {/* LEFT COLUMN: HERO PANEL (7 Cols) */}
+          {                                      }
           <section className="lg:col-span-7 flex flex-col justify-center space-y-6">
-            {/* Status Pill */}
+            {                 }
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e5eeff] border border-[#d3e4fe] w-fit">
               <span className="material-symbols-outlined text-[#0284c7] text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>
                 verified
@@ -93,7 +93,7 @@ export default function Login() {
               </span>
             </div>
 
-            {/* Headline & Subtitle */}
+            {                         }
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
                 Make every donation count.
@@ -103,7 +103,7 @@ export default function Login() {
               </p>
             </div>
 
-            {/* 3 Feature Highlight Bento Cards */}
+            {                                     }
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
               <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:border-[#0284c7] transition-all">
                 <div className="w-9 h-9 rounded-lg bg-[#e5eeff] flex items-center justify-center mb-3">
@@ -136,7 +136,7 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Community Metric Preview Card */}
+            {                                   }
             <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="h-11 w-11 rounded-lg bg-[#e5eeff] flex items-center justify-center shrink-0">
@@ -159,7 +159,7 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Clinical Jurisdiction Notice */}
+            {                                  }
             <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#f1f5f9] border border-slate-200 text-xs text-slate-600">
               <span className="material-symbols-outlined text-[#0284c7] text-base shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
                 shield
@@ -170,10 +170,10 @@ export default function Login() {
             </div>
           </section>
 
-          {/* RIGHT COLUMN: AUTHENTICATION FORM CARD (5 Cols) */}
+          {                                                     }
           <section className="lg:col-span-5">
             <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8 relative">
-              {/* Tab Selector: Donor Sign In vs Organizer Sign In */}
+              {                                                      }
               <div className="grid grid-cols-2 p-1 bg-[#f1f5f9] rounded-xl mb-6">
                 <button
                   type="button"
@@ -205,7 +205,7 @@ export default function Login() {
                 </button>
               </div>
 
-              {/* Form Header */}
+              {                 }
               <div className="mb-6">
                 <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#e5eeff] text-[10px] font-bold text-[#0284c7] uppercase mb-2">
                   {activeTab === 'donor' ? 'DONOR PORTAL' : 'OPERATIONS COMMAND'}
@@ -224,7 +224,7 @@ export default function Login() {
                 </p>
               </div>
 
-              {/* Credentials Form */}
+              {                      }
               <form onSubmit={handleSubmit} className="space-y-4">
                 {isRegisterMode && (
                   <div>
@@ -312,7 +312,7 @@ export default function Login() {
                   </label>
                 </div>
 
-                {/* Primary Submit Button */}
+                {                           }
                 <button
                   type="submit"
                   className="w-full py-3 px-4 rounded-xl bg-[#0284c7] hover:bg-[#006398] text-white text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
@@ -322,7 +322,7 @@ export default function Login() {
                 </button>
               </form>
 
-              {/* 1-Click Demo Logins for Pair Testing */}
+              {                                          }
               <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
                 <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider text-center">
                   Quick 1-Click Role Login
@@ -347,7 +347,7 @@ export default function Login() {
                 </div>
               </div>
 
-              {/* Switch Sign in / Register */}
+              {                               }
               <div className="mt-4 text-center">
                 <button
                   type="button"
@@ -366,7 +366,7 @@ export default function Login() {
         </div>
       </main>
 
-      {/* FOOTER */}
+      {            }
       <footer className="w-full bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
         RaktSetu Civic Mobilisation Framework • Team Vortex • Hackronyx 2.0
       </footer>

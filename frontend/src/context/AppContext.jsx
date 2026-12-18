@@ -1,4 +1,4 @@
-// src/context/AppContext.jsx
+
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import {
   INITIAL_USER_DONOR,
@@ -13,15 +13,15 @@ import {
 const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
-  // Authentication State
+
   const [currentUser, setCurrentUser] = useState(() => {
     try {
       const saved = localStorage.getItem('raktsetu_user')
       if (saved) return JSON.parse(saved)
     } catch {
-      // ignore
+
     }
-    // Default logged in as donor for instant preview
+
     return INITIAL_USER_DONOR
   })
 
@@ -33,17 +33,16 @@ export function AppProvider({ children }) {
         localStorage.removeItem('raktsetu_user')
       }
     } catch {
-      // ignore
+
     }
   }, [currentUser])
 
-  // Drives State
   const [drives, setDrives] = useState(() => {
     try {
       const saved = localStorage.getItem('raktsetu_drives')
       if (saved) return JSON.parse(saved)
     } catch {
-      // ignore
+
     }
     return INITIAL_DRIVES
   })
@@ -52,20 +51,19 @@ export function AppProvider({ children }) {
     try {
       localStorage.setItem('raktsetu_drives', JSON.stringify(drives))
     } catch {
-      // ignore
+
     }
   }, [drives])
 
   const [selectedDriveId, setSelectedDriveId] = useState('drv_nagpur_20260926')
   const activeDrive = drives.find((d) => d.id === selectedDriveId) || drives[0]
 
-  // Donor Registration State
   const [activeRegistration, setActiveRegistration] = useState(() => {
     try {
       const saved = localStorage.getItem('raktsetu_active_registration')
       if (saved) return JSON.parse(saved)
     } catch {
-      // ignore
+
     }
     return INITIAL_ACTIVE_REGISTRATION
   })
@@ -78,15 +76,13 @@ export function AppProvider({ children }) {
         localStorage.removeItem('raktsetu_active_registration')
       }
     } catch {
-      // ignore
+
     }
   }, [activeRegistration])
 
-  // Donors Roster State (for Organizer and Check-in)
   const [donorRoster, setDonorRoster] = useState(DONOR_ROSTER)
 
-  // Simulation Lab State
-  const [simulationStepIndex, setSimulationStepIndex] = useState(1) // 0 to 3 for steps 1-4
+  const [simulationStepIndex, setSimulationStepIndex] = useState(1)
   const [simulationAuditLogs, setSimulationAuditLogs] = useState([
     { time: '10:02', title: 'Simulation Initialized', desc: 'Loaded 500 donor cohort with prior turnout weights.' },
     { time: '10:03', title: 'Reminder Round 1 Dispatched', desc: 'Simulated round dispatched across eligible cohorts.' },
@@ -94,11 +90,9 @@ export function AppProvider({ children }) {
     { time: '10:04', title: 'Bayesian Update Applied', desc: 'Turnout prediction updated: 310 → 328 donors.' },
   ])
 
-  // Smart Reminders State
   const [reminderArms, setReminderArms] = useState(SMART_REMINDER_ARMS)
   const [activeWave, setActiveWave] = useState(2)
 
-  // Auth Functions
   const loginAsDonor = () => {
     setCurrentUser(INITIAL_USER_DONOR)
   }
@@ -111,7 +105,6 @@ export function AppProvider({ children }) {
     setCurrentUser(null)
   }
 
-  // Drive Actions
   const addDrive = (newDriveData) => {
     const id = `drv_${Date.now()}`
     const randomNum = Math.floor(100 + Math.random() * 900)
@@ -151,7 +144,6 @@ export function AppProvider({ children }) {
     return newDrive
   }
 
-  // Register for Drive
   const registerForDrive = ({ driveId, slotLabel, donorDetails }) => {
     const targetDrive = drives.find((d) => d.id === driveId) || activeDrive
     const regId = `RF-${Math.floor(1000 + Math.random() * 9000)}`
@@ -177,7 +169,6 @@ export function AppProvider({ children }) {
     }
     setActiveRegistration(reg)
 
-    // Update drive counts
     setDrives((prev) =>
       prev.map((d) =>
         d.id === targetDrive.id
@@ -199,7 +190,6 @@ export function AppProvider({ children }) {
     }
   }
 
-  // QR Check-in Execution
   const checkInDonorByCode = (codeOrQuery) => {
     const query = (codeOrQuery || '').trim().toLowerCase()
     const donor = donorRoster.find(
@@ -216,7 +206,6 @@ export function AppProvider({ children }) {
       )
       setDonorRoster(updatedRoster)
 
-      // Also update activeRegistration if it matches
       if (activeRegistration && activeRegistration.registrationId.toLowerCase() === donor.registrationId.toLowerCase()) {
         setActiveRegistration((prev) => ({ ...prev, checkedIn: true, checkInTime: now }))
       }
@@ -233,7 +222,6 @@ export function AppProvider({ children }) {
     }
   }
 
-  // Simulation Lab Step Transition
   const advanceSimulationStep = (targetStepNumber) => {
     const targetIdx = targetStepNumber - 1
     if (targetIdx >= 0 && targetIdx < SIMULATION_STEPS.length) {

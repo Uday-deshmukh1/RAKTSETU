@@ -1,4 +1,4 @@
-// src/pages/organizer/SimulationLab.jsx
+
 import React from 'react'
 import { useApp } from '../../context/AppContext'
 
@@ -15,7 +15,7 @@ export default function SimulationLab() {
 
   return (
     <div className="space-y-6">
-      {/* HEADER */}
+      {            }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -38,7 +38,7 @@ export default function SimulationLab() {
         </button>
       </div>
 
-      {/* TOP CONTROLS & 4 SEQUENTIAL STEP CARDS */}
+      {                                            }
       <section className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div className="flex items-center gap-2">
@@ -59,9 +59,9 @@ export default function SimulationLab() {
           </div>
         </div>
 
-        {/* 4 Step Cards */}
+        {                  }
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {/* Step 1 */}
+          {            }
           <div
             onClick={() => advanceSimulationStep(1)}
             className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
@@ -92,7 +92,7 @@ export default function SimulationLab() {
             </div>
           </div>
 
-          {/* Step 2 */}
+          {            }
           <div
             onClick={() => advanceSimulationStep(2)}
             className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
@@ -125,7 +125,7 @@ export default function SimulationLab() {
             </div>
           </div>
 
-          {/* Step 3 */}
+          {            }
           <div
             onClick={() => advanceSimulationStep(3)}
             className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
@@ -158,7 +158,7 @@ export default function SimulationLab() {
             </div>
           </div>
 
-          {/* Step 4 */}
+          {            }
           <div
             onClick={() => advanceSimulationStep(4)}
             className={`p-4 rounded-xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
@@ -189,11 +189,11 @@ export default function SimulationLab() {
         </div>
       </section>
 
-      {/* TWO-COLUMN MAIN CONTENT GRID (7:5) */}
+      {                                        }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: LIVE PREDICTION PANEL & TRAJECTORY (7 COLS) */}
+        {                                                              }
         <div className="lg:col-span-7 space-y-6">
-          {/* 1. Live Prediction Panel */}
+          {                              }
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
@@ -207,7 +207,7 @@ export default function SimulationLab() {
               </span>
             </div>
 
-            {/* Key Metrics Grid */}
+            {                      }
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                 <span className="text-xs text-slate-500 block">Registered</span>
@@ -244,7 +244,7 @@ export default function SimulationLab() {
               </div>
             </div>
 
-            {/* Visual Trajectory Progression Stepper */}
+            {                                           }
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-slate-700 uppercase tracking-wider">
@@ -281,7 +281,7 @@ export default function SimulationLab() {
             </div>
           </div>
 
-          {/* 2. Intelligence Engine Activity */}
+          {                                     }
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export default function SimulationLab() {
               </span>
             </div>
 
-            {/* Connected Node Visualizer */}
+            {                               }
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Input Phase</span>
@@ -320,7 +320,7 @@ export default function SimulationLab() {
               </div>
             </div>
 
-            {/* Mathematical Engine Callout */}
+            {                                 }
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
               <div className="p-3 rounded-lg bg-[#f8fafc] border border-slate-200 space-y-1">
                 <span className="font-bold text-slate-900 block">Beta-Binomial Posterior Engine</span>
@@ -339,9 +339,9 @@ export default function SimulationLab() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: SIMULATED DONOR SIGNALS & POST-CAMPAIGN LEARNING (5 COLS) */}
+        {                                                                             }
         <div className="lg:col-span-5 space-y-6">
-          {/* Simulated Donor Signals */}
+          {                             }
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-bold text-slate-900">Simulated Donor Signals</h2>
@@ -411,7 +411,7 @@ export default function SimulationLab() {
             </div>
           </div>
 
-          {/* Post-Campaign Learning */}
+          {                            }
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-bold text-slate-900">Post-Campaign Learning</h2>
@@ -456,7 +456,7 @@ export default function SimulationLab() {
         </div>
       </div>
 
-      {/* BOTTOM OPERATIONAL AUDIT LOG */}
+      {                                  }
       <section className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">

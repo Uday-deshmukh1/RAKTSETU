@@ -1,4 +1,4 @@
-// src/pages/donor/RegistrationConfirmed.jsx
+
 import React from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
@@ -15,9 +15,9 @@ export default function RegistrationConfirmed() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-16">
-      {/* 1. HERO SUCCESS CARD */}
+      {                          }
       <section className="bg-white border border-slate-200 shadow-xs rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
-        {/* Success Icon */}
+        {                  }
         <div className="relative mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-4 flex items-center justify-center">
           <div className="absolute inset-0 rounded-full bg-emerald-100 animate-ping opacity-50"></div>
           <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-600 flex items-center justify-center text-white shadow-md">
@@ -27,7 +27,7 @@ export default function RegistrationConfirmed() {
           </div>
         </div>
 
-        {/* Verification Badge */}
+        {                        }
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3 border border-emerald-200">
           <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Official Civic Mobilisation Pass • Verified Registration</span>
@@ -41,7 +41,7 @@ export default function RegistrationConfirmed() {
         </p>
       </section>
 
-      {/* 2. CENTRAL QR CHECK-IN PASS CARD */}
+      {                                      }
       <section className="bg-white border border-slate-200 shadow-xs rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
           <div>
@@ -54,16 +54,16 @@ export default function RegistrationConfirmed() {
           </div>
         </div>
 
-        {/* QR Code Graphic with Viewfinder Corner Marks */}
+        {                                                  }
         <div className="flex flex-col items-center">
           <div className="relative p-6 bg-white border-2 border-slate-200 rounded-2xl shadow-inner max-w-xs w-full flex flex-col items-center">
-            {/* Corner Markings */}
+            {                     }
             <span className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#0284c7] rounded-tl"></span>
             <span className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#0284c7] rounded-tr"></span>
             <span className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#0284c7] rounded-bl"></span>
             <span className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#0284c7] rounded-br"></span>
 
-            {/* QR Renderer */}
+            {                 }
             <div className="p-3 bg-white rounded-xl shadow-xs">
               <QRCodeSVG
                 value={qrToken}
@@ -73,7 +73,7 @@ export default function RegistrationConfirmed() {
               />
             </div>
 
-            {/* Registration ID & Pass Details */}
+            {                                    }
             <div className="mt-4 text-center">
               <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">REGISTRATION ID</span>
               <div className="text-xl font-extrabold text-slate-900 font-mono tracking-wider">{regId}</div>
@@ -84,7 +84,7 @@ export default function RegistrationConfirmed() {
           </div>
         </div>
 
-        {/* Drive Info Summary Table */}
+        {                              }
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">DATE</span>
@@ -100,7 +100,7 @@ export default function RegistrationConfirmed() {
           </div>
         </div>
 
-        {/* Primary Action Buttons */}
+        {                            }
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <button
             onClick={() => navigate('/donor/my-registration')}
@@ -119,7 +119,7 @@ export default function RegistrationConfirmed() {
         </div>
       </section>
 
-      {/* 3. WHAT HAPPENS NEXT */}
+      {                          }
       <section className="bg-white border border-slate-200 shadow-xs rounded-2xl p-6 space-y-4 text-xs">
         <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider">What Happens Next?</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-slate-600">

@@ -1,4 +1,4 @@
-// src/pages/donor/DriveDetails.jsx
+
 import React from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -12,7 +12,7 @@ export default function DriveDetails() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* BREADCRUMB */}
+      {                }
       <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
         <button
           onClick={() => navigate('/donor')}
@@ -25,9 +25,9 @@ export default function DriveDetails() {
         <span className="text-slate-900 font-bold truncate">{drive.title}</span>
       </nav>
 
-      {/* HERO / MAIN DRIVE HEADER CARD */}
+      {                                   }
       <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6 relative overflow-hidden">
-        {/* Badge Strip */}
+        {                 }
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#e5eeff] text-[#00476e] text-xs font-bold">
             <span className="material-symbols-outlined text-sm text-[#0284c7]">hub</span>
@@ -42,7 +42,7 @@ export default function DriveDetails() {
           </span>
         </div>
 
-        {/* Headline & CTA */}
+        {                    }
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0f172a] tracking-tight">
@@ -82,7 +82,7 @@ export default function DriveDetails() {
           </div>
         </div>
 
-        {/* Snapshot Info Grid */}
+        {                        }
         <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <div className="flex items-start gap-3 p-3 rounded-xl bg-[#f8fafc] border border-slate-200">
             <span className="material-symbols-outlined text-[#0284c7] text-xl shrink-0 mt-0.5">calendar_today</span>
@@ -119,16 +119,16 @@ export default function DriveDetails() {
         </div>
       </section>
 
-      {/* TWO COLUMN DETAILS LAYOUT */}
+      {                               }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: WHAT HAPPENS & TIMELINE (7 COLS) */}
+        {                                                   }
         <section className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6">
           <div className="pb-3 border-b border-slate-100">
             <h2 className="text-lg font-bold text-slate-900">What Happens After Registration?</h2>
             <p className="text-xs text-slate-500">Your step-by-step donor journey with RaktSetu</p>
           </div>
 
-          {/* Clean Vertically Numbered Timeline */}
+          {                                        }
           <div className="space-y-6 relative pl-6 border-l-2 border-slate-200 ml-2">
             <div className="relative">
               <span className="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-[#0284c7] text-white text-xs font-bold flex items-center justify-center">
@@ -172,9 +172,9 @@ export default function DriveDetails() {
           </div>
         </section>
 
-        {/* RIGHT COLUMN: SLOTS & MEDICAL JURISDICTION (5 COLS) */}
+        {                                                         }
         <div className="lg:col-span-5 space-y-6">
-          {/* Available Arrival Windows */}
+          {                               }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Available Arrival Windows</h2>
             <div className="space-y-3 text-xs">
@@ -203,7 +203,7 @@ export default function DriveDetails() {
             </button>
           </div>
 
-          {/* Clinical Boundary Notice */}
+          {                              }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-2 text-xs">
             <div className="flex items-center gap-2 text-slate-900 font-bold">
               <span className="material-symbols-outlined text-[#0284c7] text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>

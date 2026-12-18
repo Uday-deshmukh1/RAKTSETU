@@ -1,4 +1,4 @@
-// src/pages/organizer/OrganizerSettings.jsx
+
 import React, { useState } from 'react'
 
 export default function OrganizerSettings() {
@@ -12,7 +12,7 @@ export default function OrganizerSettings() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* HEADER */}
+      {            }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export default function OrganizerSettings() {
         </div>
       )}
 
-      {/* SECTION 1: Organisation Profile */}
+      {                                     }
       <section className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <div>
@@ -92,7 +92,7 @@ export default function OrganizerSettings() {
         </div>
       </section>
 
-      {/* SECTION 2: Notification & Gateway Channels */}
+      {                                                }
       <section className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <div>
@@ -125,7 +125,7 @@ export default function OrganizerSettings() {
         </div>
       </section>
 
-      {/* SECTION 3: Turnout Intelligence & Privacy Notice */}
+      {                                                      }
       <section className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <div>

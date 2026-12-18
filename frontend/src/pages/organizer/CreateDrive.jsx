@@ -1,4 +1,4 @@
-// src/pages/organizer/CreateDrive.jsx
+
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -31,7 +31,7 @@ export default function CreateDrive() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* BREADCRUMB */}
+      {                }
       <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
         <button
           onClick={() => navigate('/organizer/drives')}
@@ -44,7 +44,7 @@ export default function CreateDrive() {
         <span className="text-slate-900 font-bold">Create New Drive</span>
       </nav>
 
-      {/* HEADER */}
+      {            }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Create New Blood Drive</h1>
@@ -61,9 +61,9 @@ export default function CreateDrive() {
         </div>
       )}
 
-      {/* MAIN FORM CONTAINER */}
+      {                         }
       <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6">
-        {/* SECTION 1: Drive Details */}
+        {                              }
         <div className="space-y-4">
           <div className="pb-3 border-b border-slate-100 flex items-center gap-2">
             <span className="material-symbols-outlined text-[#0284c7] text-lg">event_note</span>
@@ -150,7 +150,7 @@ export default function CreateDrive() {
           </div>
         </div>
 
-        {/* SECTION 2: Venue Logistics */}
+        {                                }
         <div className="space-y-4 pt-2">
           <div className="pb-3 border-b border-slate-100 flex items-center gap-2">
             <span className="material-symbols-outlined text-[#0284c7] text-lg">pin_drop</span>
@@ -207,7 +207,7 @@ export default function CreateDrive() {
           </div>
         </div>
 
-        {/* CLINICAL BOUNDARY NOTICE CARD */}
+        {                                   }
         <div className="p-4 rounded-xl bg-[#f8fafc] border border-slate-200 flex items-start gap-3">
           <span className="material-symbols-outlined text-[#0284c7] text-xl shrink-0 mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
             health_and_safety
@@ -218,7 +218,7 @@ export default function CreateDrive() {
           </div>
         </div>
 
-        {/* ACTIONS */}
+        {             }
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
           <button
             type="button"

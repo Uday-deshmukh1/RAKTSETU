@@ -1,4 +1,4 @@
-// src/pages/organizer/QrCheckin.jsx
+
 import React, { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 
@@ -46,7 +46,7 @@ export default function QrCheckin() {
 
   return (
     <div className="space-y-6">
-      {/* 1. CAMPAIGN CONTEXT HEADER */}
+      {                                }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -60,7 +60,7 @@ export default function QrCheckin() {
           </p>
         </div>
 
-        {/* Campaign Status Badge */}
+        {                           }
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-[#0284c7] text-xs font-bold font-mono">
             <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-ping"></span>
@@ -69,7 +69,7 @@ export default function QrCheckin() {
         </div>
       </div>
 
-      {/* 2. TOP KPIS (4 metric cards in a row) */}
+      {                                           }
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1">
@@ -120,9 +120,9 @@ export default function QrCheckin() {
         </div>
       </section>
 
-      {/* 3. MAIN CHECK-IN INTERFACE (2 Columns) */}
+      {                                            }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: QR SCANNER & MANUAL ENTRY (6 Cols) */}
+        {                                                     }
         <section className="lg:col-span-6 bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
@@ -135,18 +135,18 @@ export default function QrCheckin() {
             </div>
           </div>
 
-          {/* Scanner Viewfinder Box */}
+          {                            }
           <div className="relative w-full aspect-video sm:aspect-[4/3] rounded-xl bg-[#0f172a] overflow-hidden flex flex-col items-center justify-center border border-slate-800 select-none">
-            {/* Corner Target Crosshairs */}
+            {                              }
             <div className="absolute top-4 left-4 w-7 h-7 border-t-2 border-l-2 border-[#38bdf8] rounded-tl pointer-events-none"></div>
             <div className="absolute top-4 right-4 w-7 h-7 border-t-2 border-r-2 border-[#38bdf8] rounded-tr pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 w-7 h-7 border-b-2 border-l-2 border-[#38bdf8] rounded-bl pointer-events-none"></div>
             <div className="absolute bottom-4 right-4 w-7 h-7 border-b-2 border-r-2 border-[#38bdf8] rounded-br pointer-events-none"></div>
 
-            {/* Animated Laser Line */}
+            {                         }
             {cameraActive && <div className="scanner-line"></div>}
 
-            {/* Viewfinder Center Reticle */}
+            {                               }
             <div className="w-44 h-44 rounded-xl border border-sky-400/30 flex flex-col items-center justify-center p-4 bg-slate-900/60 backdrop-blur-[2px] pointer-events-none">
               <span className="material-symbols-outlined text-[#38bdf8] text-4xl mb-1 opacity-80">qr_code_2</span>
               <span className="text-[10px] font-bold text-sky-200 text-center uppercase tracking-wider">
@@ -154,7 +154,7 @@ export default function QrCheckin() {
               </span>
             </div>
 
-            {/* Helper Banner */}
+            {                   }
             <div className="absolute bottom-3 inset-x-4 text-center">
               <p className="text-[11px] text-slate-300 bg-slate-900/80 py-1 px-3 rounded-full backdrop-blur-sm border border-slate-700/60 inline-block">
                 Align digital donor pass or printed registration badge within frame
@@ -162,7 +162,7 @@ export default function QrCheckin() {
             </div>
           </div>
 
-          {/* Scanner Hardware Controls */}
+          {                               }
           <div className="grid grid-cols-2 gap-3 pt-1">
             <button
               onClick={() => setCameraActive(!cameraActive)}
@@ -183,7 +183,7 @@ export default function QrCheckin() {
             </button>
           </div>
 
-          {/* Manual ID Input Fallback */}
+          {                              }
           <form onSubmit={handleVerify} className="pt-3 border-t border-slate-100 space-y-2">
             <label className="block text-xs font-bold text-slate-700" htmlFor="manual-reg-id">
               Manual Registration ID Fallback
@@ -227,11 +227,11 @@ export default function QrCheckin() {
           )}
         </section>
 
-        {/* RIGHT COLUMN: DONOR RESULT & RECONCILIATION (6 Cols) */}
+        {                                                          }
         <div className="lg:col-span-6 space-y-5">
-          {/* Check-in Result Card */}
+          {                          }
           <div className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
-            {/* Green confirmation header */}
+            {                               }
             <div className="flex items-center gap-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
               <span className="material-symbols-outlined text-emerald-600 text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>
                 check_circle
@@ -239,7 +239,7 @@ export default function QrCheckin() {
               <span className="text-xs font-bold">Attendance recorded successfully</span>
             </div>
 
-            {/* Donor Verified Details */}
+            {                            }
             <div className="space-y-3 pt-1">
               <div className="flex items-start justify-between">
                 <div>
@@ -254,7 +254,7 @@ export default function QrCheckin() {
                 </div>
               </div>
 
-              {/* Key Verification Attributes */}
+              {                                 }
               <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
@@ -285,7 +285,7 @@ export default function QrCheckin() {
                 </div>
               </div>
 
-              {/* Strict Product Boundary Notice */}
+              {                                    }
               <div className="p-3 rounded-lg bg-[#f8fafc] border border-slate-200 flex items-start gap-2.5 text-xs text-slate-600">
                 <span className="material-symbols-outlined text-[#0284c7] text-base shrink-0 mt-0.5">policy</span>
                 <p className="leading-relaxed">
@@ -295,7 +295,7 @@ export default function QrCheckin() {
             </div>
           </div>
 
-          {/* Attendance Reconciliation Card */}
+          {                                    }
           <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
