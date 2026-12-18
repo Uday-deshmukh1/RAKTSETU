@@ -1,4 +1,4 @@
-// src/pages/donor/DonorHome.jsx
+
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -30,7 +30,7 @@ export default function DonorHome() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* HERO SECTION */}
+      {                  }
       <section className="text-center sm:text-left space-y-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5eeff] text-[#00476e] text-xs font-bold mb-1">
           <span className="material-symbols-outlined text-sm text-[#0284c7]">hub</span>
@@ -43,7 +43,7 @@ export default function DonorHome() {
           Choose a verified community drive, register in seconds, and receive timely slot reminders before the event.
         </p>
 
-        {/* SEARCH & FILTER TOOLBAR */}
+        {                             }
         <div className="mt-6 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -75,14 +75,14 @@ export default function DonorHome() {
             </button>
           </div>
 
-          {/* Filters Row */}
+          {                 }
           <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
             <span className="text-slate-500 font-bold text-xs flex items-center gap-1 mr-1">
               <span className="material-symbols-outlined text-base text-slate-400">tune</span>
               Filters:
             </span>
 
-            {/* City Filter */}
+            {                 }
             <div className="relative inline-block">
               <select
                 value={selectedCity}
@@ -99,7 +99,7 @@ export default function DonorHome() {
               </span>
             </div>
 
-            {/* Reset Button */}
+            {                  }
             {(searchQuery || selectedCity !== 'ALL' || userLocationApplied) && (
               <button
                 type="button"
@@ -117,7 +117,7 @@ export default function DonorHome() {
         </div>
       </section>
 
-      {/* SECTION TITLE */}
+      {                   }
       <div className="flex items-center justify-between pt-2">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Available Blood Drives</h2>
@@ -130,7 +130,7 @@ export default function DonorHome() {
         </div>
       </div>
 
-      {/* FEATURED / UPCOMING DRIVES GRID */}
+      {                                     }
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {filteredDrives.map((drive) => {
           const percent = Math.round((drive.registeredCount / drive.targetUnits) * 100)
@@ -139,12 +139,12 @@ export default function DonorHome() {
               key={drive.id}
               className="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden relative group"
             >
-              {/* Top Accent Stripe */}
+              {                       }
               <div className="h-1.5 bg-[#0284c7] w-full"></div>
 
               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  {/* Header badges */}
+                  {                   }
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -153,13 +153,13 @@ export default function DonorHome() {
                     <span className="text-[11px] font-mono text-slate-400 font-semibold">{drive.distance}</span>
                   </div>
 
-                  {/* Title & Organization */}
+                  {                          }
                   <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors leading-snug">
                     {drive.title}
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 font-medium">{drive.organization}</p>
 
-                  {/* Key Metadata Details */}
+                  {                          }
                   <div className="mt-4 space-y-2 text-xs text-slate-600">
                     <div className="flex items-center gap-2">
                       <span className="material-symbols-outlined text-[#0284c7] text-base shrink-0">calendar_today</span>
@@ -177,7 +177,7 @@ export default function DonorHome() {
                     </div>
                   </div>
 
-                  {/* Urgent Blood Groups Pill Strip */}
+                  {                                    }
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs">
                     <span className="text-[11px] text-slate-400 font-semibold">Priority:</span>
                     <div className="flex items-center gap-1">
@@ -193,7 +193,7 @@ export default function DonorHome() {
                   </div>
                 </div>
 
-                {/* Mobilization Capacity Bar */}
+                {                               }
                 <div className="pt-2 border-t border-slate-100 space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-500">Mobilisation Capacity</span>
@@ -213,7 +213,7 @@ export default function DonorHome() {
                   </div>
                 </div>
 
-                {/* Action CTA */}
+                {                }
                 <div className="pt-2">
                   <button
                     onClick={() => navigate(`/donor/drive/${drive.id}`)}

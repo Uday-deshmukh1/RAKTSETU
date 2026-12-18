@@ -4,14 +4,11 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 
-// Layouts
 import OrganizerLayout from './layouts/OrganizerLayout';
 import DonorLayout from './layouts/DonorLayout';
 
-// Auth Page
 import Login from './pages/Login';
 
-// Organizer Pages
 import OrganizerDashboard from './pages/organizer/OrganizerDashboard';
 import DrivesList from './pages/organizer/DrivesList';
 import CreateDrive from './pages/organizer/CreateDrive';
@@ -22,7 +19,6 @@ import Analytics from './pages/organizer/Analytics';
 import QrCheckin from './pages/organizer/QrCheckin';
 import OrganizerSettings from './pages/organizer/OrganizerSettings';
 
-// Donor Pages
 import DonorHome from './pages/donor/DonorHome';
 import DriveDetails from './pages/donor/DriveDetails';
 import RegistrationConsent from './pages/donor/RegistrationConsent';
@@ -35,14 +31,14 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Authentication Route */}
+          {                                 }
           <Route path="/login" element={<Login />} />
 
-          {/* Root redirect */}
+          {                   }
           <Route path="/" element={<LiveWorkspace />} />
           <Route path="/register/:token" element={<LiveWorkspace />} />
 
-          {/* Donor Experience Routes (Protected by role='donor') */}
+          {                                                         }
           <Route
             path="/donor"
             element={
@@ -59,7 +55,7 @@ export default function App() {
             <Route path="assistant" element={<DonorAssistant />} />
           </Route>
 
-          {/* Organizer Experience Routes (Protected by role='organizer') */}
+          {                                                                 }
           <Route
             path="/organizer"
             element={
@@ -79,7 +75,7 @@ export default function App() {
             <Route path="settings" element={<OrganizerSettings />} />
           </Route>
 
-          {/* Catch-all Fallback */}
+          {                        }
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>

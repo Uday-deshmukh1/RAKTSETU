@@ -1,4 +1,4 @@
-// src/pages/organizer/SmartReminders.jsx
+
 import React, { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 
@@ -22,7 +22,7 @@ export default function SmartReminders() {
 
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
+      {                 }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -36,7 +36,7 @@ export default function SmartReminders() {
           </p>
         </div>
 
-        {/* Dispatch Action */}
+        {                     }
         <button
           onClick={handleSimulateDispatch}
           disabled={dispatched}
@@ -47,7 +47,7 @@ export default function SmartReminders() {
         </button>
       </div>
 
-      {/* TOP 5 KPI CARDS */}
+      {                     }
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Eligible Donors</span>
@@ -80,9 +80,9 @@ export default function SmartReminders() {
         </div>
       </section>
 
-      {/* STRATEGY ARMS & SYNTHESIS PREVIEW (SPLIT 7:5) */}
+      {                                                   }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: STRATEGY ARMS (7 COLS) */}
+        {                                         }
         <section className="lg:col-span-7 bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-100 gap-2">
             <div>
@@ -98,7 +98,7 @@ export default function SmartReminders() {
             </span>
           </div>
 
-          {/* Stepper Pipeline */}
+          {                      }
           <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs overflow-x-auto gap-2">
             <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-5 h-5 rounded-full bg-[#0f172a] text-white text-[10px] font-bold flex items-center justify-center">1</span>
@@ -121,7 +121,7 @@ export default function SmartReminders() {
             </div>
           </div>
 
-          {/* 4 STRATEGY CARDS */}
+          {                      }
           <div className="space-y-3">
             {reminderArms.map((arm) => {
               const isSelected = selectedArmId === arm.id
@@ -161,7 +161,7 @@ export default function SmartReminders() {
                     </span>
                   </div>
 
-                  {/* Horizontal Bar Breakdown */}
+                  {                              }
                   <div className="grid grid-cols-3 gap-3 pt-1">
                     <div>
                       <div className="flex justify-between text-xs mb-1">
@@ -199,7 +199,7 @@ export default function SmartReminders() {
           </div>
         </section>
 
-        {/* RIGHT COLUMN: SYNTHESIS & COPY PREVIEW (5 COLS) */}
+        {                                                     }
         <section className="lg:col-span-5 bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-5">
           <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
             <div>
@@ -209,7 +209,7 @@ export default function SmartReminders() {
             <span className="material-symbols-outlined text-[#0284c7]">chat</span>
           </div>
 
-          {/* Regional Language Tabs */}
+          {                            }
           <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-xs">
             <button
               onClick={() => setActiveTabLanguage('mr')}
@@ -237,7 +237,7 @@ export default function SmartReminders() {
             </button>
           </div>
 
-          {/* WhatsApp Style Message Bubble Preview */}
+          {                                           }
           <div className="p-4 rounded-xl bg-[#eef8f2] border border-[#d2edd9] space-y-3 relative">
             <div className="flex items-center justify-between text-[11px] text-slate-400 pb-2 border-b border-emerald-100">
               <span className="flex items-center gap-1 font-bold text-emerald-800">
@@ -274,7 +274,7 @@ export default function SmartReminders() {
               )}
             </p>
 
-            {/* Simulated Interactive CTA Buttons */}
+            {                                       }
             <div className="pt-2 flex flex-col gap-2">
               <button
                 type="button"
@@ -291,7 +291,7 @@ export default function SmartReminders() {
             </div>
           </div>
 
-          {/* Policy & Consent Protection Callout */}
+          {                                         }
           <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
             <span className="font-bold text-slate-900 block flex items-center gap-1">
               <span className="material-symbols-outlined text-sm text-[#0284c7]">verified_user</span>

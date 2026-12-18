@@ -1,4 +1,4 @@
-// src/pages/organizer/DonorsList.jsx
+
 import React, { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 
@@ -65,7 +65,7 @@ export default function DonorsList() {
 
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
+      {                 }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Donors</h1>
@@ -85,7 +85,7 @@ export default function DonorsList() {
         </div>
       </div>
 
-      {/* 4 SUMMARY METRIC CARDS */}
+      {                            }
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Registered</span>
@@ -112,7 +112,7 @@ export default function DonorsList() {
         </div>
       </section>
 
-      {/* RISK SEGMENTS OVERVIEW BANNER */}
+      {                                   }
       <section className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold text-slate-900 block">Propensity Cohort Distribution</span>
@@ -134,7 +134,7 @@ export default function DonorsList() {
         </div>
       </section>
 
-      {/* FILTER & SEARCH TOOLBAR */}
+      {                             }
       <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="relative w-full md:w-80">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">
@@ -150,7 +150,7 @@ export default function DonorsList() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto text-xs">
-          {/* Blood group filter */}
+          {                        }
           <div className="flex items-center gap-1">
             <span className="text-slate-400 font-semibold">Blood:</span>
             <select
@@ -169,7 +169,7 @@ export default function DonorsList() {
             </select>
           </div>
 
-          {/* Risk filter */}
+          {                 }
           <div className="flex items-center gap-1">
             <span className="text-slate-400 font-semibold">Risk:</span>
             <select
@@ -199,7 +199,7 @@ export default function DonorsList() {
         </div>
       </div>
 
-      {/* DONOR TABLE */}
+      {                 }
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -303,7 +303,7 @@ export default function DonorsList() {
           </table>
         </div>
 
-        {/* Footer Info */}
+        {                 }
         <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
           <span>
             Showing {filtered.length} of {donorRoster.length} donors

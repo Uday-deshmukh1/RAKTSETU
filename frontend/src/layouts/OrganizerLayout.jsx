@@ -1,4 +1,4 @@
-// src/layouts/OrganizerLayout.jsx
+
 import React, { useState } from 'react'
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -29,7 +29,7 @@ export default function OrganizerLayout() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[#f8f9ff] text-[#0b1c30]">
-      {/* MOBILE BACKDROP */}
+      {                     }
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"
@@ -37,14 +37,14 @@ export default function OrganizerLayout() {
         />
       )}
 
-      {/* APPROVED LOCKED WHITE SIDEBAR */}
+      {                                   }
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 flex flex-col justify-between p-4 bg-white border-r border-slate-200/90 shadow-sm transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex flex-col gap-5">
-          {/* Top Brand Cluster */}
+          {                       }
           <div className="flex items-center justify-between px-2 pt-1">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#0f172a] text-white flex items-center justify-center shadow-sm">
@@ -61,7 +61,7 @@ export default function OrganizerLayout() {
                 </span>
               </div>
             </div>
-            {/* Close button on mobile */}
+            {                            }
             <button
               className="lg:hidden p-1 text-slate-400 hover:text-slate-700"
               onClick={() => setMobileMenuOpen(false)}
@@ -70,7 +70,7 @@ export default function OrganizerLayout() {
             </button>
           </div>
 
-          {/* Quick Mobilization Action Button */}
+          {                                      }
           <button
             onClick={() => {
               navigate('/organizer/drives/create')
@@ -84,7 +84,7 @@ export default function OrganizerLayout() {
             <span className="font-semibold">+ Quick Mobilization</span>
           </button>
 
-          {/* Navigation Links Stack (8 Items) */}
+          {                                      }
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink
@@ -119,9 +119,9 @@ export default function OrganizerLayout() {
           </nav>
         </div>
 
-        {/* Footer User Profile & System Status */}
+        {                                         }
         <div className="pt-4 border-t border-slate-200 flex flex-col gap-2.5">
-          {/* Live Sync Indicator */}
+          {                         }
           <div className="px-2 py-1 rounded-md bg-[#f8fafc] border border-slate-200 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
@@ -133,7 +133,7 @@ export default function OrganizerLayout() {
             <span className="text-[11px] font-mono text-[#0284c7] font-bold">99.4%</span>
           </div>
 
-          {/* User Profile Row */}
+          {                      }
           <div className="relative">
             <div
               onClick={() => setShowProfileMenu(!showProfileMenu)}
@@ -155,7 +155,7 @@ export default function OrganizerLayout() {
               </span>
             </div>
 
-            {/* Profile Popup Menu */}
+            {                        }
             {showProfileMenu && (
               <div className="absolute bottom-12 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-lg p-2 z-50 text-xs flex flex-col gap-1">
                 <div className="px-2 py-1 text-slate-500 border-b border-slate-100 mb-1">
@@ -184,11 +184,11 @@ export default function OrganizerLayout() {
         </div>
       </aside>
 
-      {/* MAIN VIEWPORT WRAPPER */}
+      {                           }
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* TOP NAV BAR */}
+        {                 }
         <header className="h-16 border-b border-slate-200/90 bg-white px-4 sm:px-6 flex items-center justify-between shrink-0 z-20 shadow-xs">
-          {/* Left: Mobile hamburger & Active Campaign Pill */}
+          {                                                   }
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -197,7 +197,7 @@ export default function OrganizerLayout() {
               <span className="material-symbols-outlined">menu</span>
             </button>
 
-            {/* Campaign Dropdown Selector */}
+            {                                }
             <div className="relative">
               <div
                 onClick={() => setShowDriveDropdown(!showDriveDropdown)}
@@ -242,7 +242,7 @@ export default function OrganizerLayout() {
               )}
             </div>
 
-            {/* Campaign Meta pill */}
+            {                        }
             <div className="hidden xl:flex items-center gap-2 text-xs text-slate-500">
               <span className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded">
                 <span className="material-symbols-outlined text-xs">calendar_today</span>
@@ -255,15 +255,15 @@ export default function OrganizerLayout() {
             </div>
           </div>
 
-          {/* Right Header Controls */}
+          {                           }
           <div className="flex items-center gap-2.5">
-            {/* Status Indicator Pill */}
+            {                           }
             <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               Active Campaign
             </div>
 
-            {/* Notification Bell */}
+            {                       }
             <button
               onClick={() => alert('3 Notifications: 1. Reminder wave 2 dispatched (118 recipients). 2. High turnout predicted (341). 3. 43 donors flagged for distance.')}
               className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
@@ -275,7 +275,7 @@ export default function OrganizerLayout() {
               </span>
             </button>
 
-            {/* Emergency Callout Button */}
+            {                              }
             <button
               onClick={() => {
                 alert('🚨 Emergency Mobilization Callout Broadcast Initiated for Rare Phenotypes (O-ve, B-ve) in Nagpur chapter.')
@@ -288,13 +288,13 @@ export default function OrganizerLayout() {
           </div>
         </header>
 
-        {/* SCROLLABLE ROUTE CONTENT CANVAS */}
+        {                                     }
         <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col justify-between">
           <main className="p-4 sm:p-6 max-w-7xl w-full mx-auto pb-10">
             <Outlet />
           </main>
 
-          {/* STICKY BOTTOM OPERATIONAL STATUS TICKER */}
+          {                                             }
           <footer className="h-10 bg-[#0f172a] text-white px-4 sm:px-6 flex items-center justify-between text-xs shrink-0 border-t border-slate-800 z-10">
             <div className="flex items-center gap-3 sm:gap-4 overflow-x-auto whitespace-nowrap">
               <span className="flex items-center gap-1.5">

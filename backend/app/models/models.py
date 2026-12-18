@@ -13,7 +13,7 @@ class User(Base):
     email = Column(String(255), unique=True, nullable=False, index=True)
     hashed_password = Column(String(255), nullable=False)
     full_name = Column(String(255), nullable=False)
-    role = Column(String(20), nullable=False, default="volunteer")  # organiser | volunteer
+    role = Column(String(20), nullable=False, default="volunteer")
     organisation = Column(String(255), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
@@ -32,7 +32,7 @@ class Drive(Base):
     target_count = Column(Integer, nullable=False, default=0)
     screening_info_link = Column(Text, nullable=True)
     share_token = Column(String(64), unique=True, nullable=False, index=True)
-    status = Column(String(20), nullable=False, default="active")  # active | completed | cancelled
+    status = Column(String(20), nullable=False, default="active")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     owner = relationship("User", back_populates="drives")
@@ -64,7 +64,7 @@ class Registration(Base):
     id = Column(Integer, primary_key=True)
     drive_id = Column(Integer, ForeignKey("drives.id"), nullable=False)
     donor_id = Column(Integer, ForeignKey("donors.id"), nullable=False)
-    confirmation_status = Column(String(20), nullable=False, default="pending")  # pending | confirmed | declined
+    confirmation_status = Column(String(20), nullable=False, default="pending")
     communication_stage = Column(String(20), nullable=False, default="registered")
     last_response = Column(String(40), nullable=True)
     attendance_probability = Column(Numeric(5, 4), nullable=True)
@@ -84,8 +84,8 @@ class Signal(Base):
     registration_id = Column(Integer, ForeignKey("registrations.id"), nullable=False)
     drive_id = Column(Integer, ForeignKey("drives.id"), nullable=False)
     donor_id = Column(Integer, ForeignKey("donors.id"), nullable=False)
-    signal_type = Column(String(40), nullable=False)  # confirm | open | reply | ignore | remind
-    channel = Column(String(20), nullable=False, default="sms")  # sms | whatsapp | email | call
+    signal_type = Column(String(40), nullable=False)
+    channel = Column(String(20), nullable=False, default="sms")
     payload = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), index=True)
 
@@ -114,7 +114,7 @@ class ReminderLog(Base):
 
     id = Column(Integer, primary_key=True)
     registration_id = Column(Integer, ForeignKey("registrations.id"), nullable=False)
-    arm = Column(String(40), nullable=False)  # bandit arm chosen
+    arm = Column(String(40), nullable=False)
     message_text = Column(Text, nullable=False)
     language = Column(String(20), nullable=False, default="en")
     channel = Column(String(20), nullable=False, default="sms")

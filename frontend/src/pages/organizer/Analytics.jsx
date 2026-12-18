@@ -1,10 +1,10 @@
-// src/pages/organizer/Analytics.jsx
+
 import React from 'react'
 
 export default function Analytics() {
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
+      {                 }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -27,7 +27,7 @@ export default function Analytics() {
         </button>
       </div>
 
-      {/* 5 KPI CARDS */}
+      {                 }
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Registered</span>
@@ -66,9 +66,9 @@ export default function Analytics() {
         </div>
       </section>
 
-      {/* CHARTS GRID (8:4 SPLIT) */}
+      {                             }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: PREDICTED VS ACTUAL PROGRESSION (8 COLS) */}
+        {                                                           }
         <section className="lg:col-span-8 bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-100 gap-2">
             <div>
@@ -80,22 +80,22 @@ export default function Analytics() {
             </span>
           </div>
 
-          {/* SVG Hourly Trajectory Chart */}
+          {                                 }
           <div className="w-full h-64 relative pt-2">
             <svg className="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 700 220">
-              {/* Grid Lines */}
+              {                }
               <line x1="30" y1="20" x2="680" y2="20" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
               <line x1="30" y1="70" x2="680" y2="70" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
               <line x1="30" y1="120" x2="680" y2="120" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
               <line x1="30" y1="170" x2="680" y2="170" stroke="#E2E8F0" strokeWidth="1" />
 
-              {/* Y Ticks */}
+              {             }
               <text x="24" y="24" textAnchor="end" fontSize="10" fill="#94A3B8">350</text>
               <text x="24" y="74" textAnchor="end" fontSize="10" fill="#94A3B8">250</text>
               <text x="24" y="124" textAnchor="end" fontSize="10" fill="#94A3B8">150</text>
               <text x="24" y="174" textAnchor="end" fontSize="10" fill="#94A3B8">50</text>
 
-              {/* Predicted Path (Indigo dashed) */}
+              {                                    }
               <path
                 d="M 60 170 Q 200 130 350 90 T 500 50 T 650 30"
                 fill="none"
@@ -104,7 +104,7 @@ export default function Analytics() {
                 strokeDasharray="4 4"
               />
 
-              {/* Actual Path (Emerald solid) */}
+              {                                 }
               <path
                 d="M 60 170 Q 200 140 350 100 T 500 62 T 650 40"
                 fill="none"
@@ -116,7 +116,7 @@ export default function Analytics() {
               <circle cx="650" cy="40" r="5" fill="#059669" stroke="#FFF" strokeWidth="2" />
             </svg>
 
-            {/* X Labels */}
+            {              }
             <div className="grid grid-cols-5 text-center mt-2 text-xs text-slate-400 font-mono">
               <span>09:00 AM</span>
               <span>11:00 AM</span>
@@ -136,7 +136,7 @@ export default function Analytics() {
           </div>
         </section>
 
-        {/* RIGHT COLUMN: MOBILIZATION FUNNEL (4 COLS) */}
+        {                                                }
         <section className="lg:col-span-4 bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
           <div className="pb-3 border-b border-slate-100">
             <h2 className="text-base font-bold text-slate-900">Mobilization Funnel</h2>
@@ -144,7 +144,7 @@ export default function Analytics() {
           </div>
 
           <div className="space-y-4 text-xs">
-            {/* Stage 1 */}
+            {             }
             <div>
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-slate-900">1. Total Registered</span>
@@ -155,7 +155,7 @@ export default function Analytics() {
               </div>
             </div>
 
-            {/* Stage 2 */}
+            {             }
             <div>
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-slate-900">2. Interactive Confirms</span>
@@ -166,7 +166,7 @@ export default function Analytics() {
               </div>
             </div>
 
-            {/* Stage 3 */}
+            {             }
             <div>
               <div className="flex justify-between items-center mb-1">
                 <span className="font-bold text-slate-900">3. Verified Venue Arrivals</span>
@@ -178,7 +178,7 @@ export default function Analytics() {
             </div>
           </div>
 
-          {/* Strategy Performance Summary */}
+          {                                  }
           <div className="mt-4 pt-3 border-t border-slate-100 space-y-2">
             <span className="text-xs font-bold text-slate-900 block">Thompson Sampling Arm Yield</span>
             <div className="space-y-1.5 text-[11px]">

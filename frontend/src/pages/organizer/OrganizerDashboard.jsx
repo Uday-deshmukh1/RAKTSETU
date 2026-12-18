@@ -1,4 +1,4 @@
-// src/pages/organizer/OrganizerDashboard.jsx
+
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -9,7 +9,7 @@ export default function OrganizerDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* 1. ACTIVE CAMPAIGN CONTEXT SUMMARY BAR */}
+      {                                            }
       <section className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-[#e5eeff] text-[#0284c7] flex items-center justify-center shrink-0">
@@ -45,9 +45,9 @@ export default function OrganizerDashboard() {
         </div>
       </section>
 
-      {/* 2. KEY METRICS ROW (5 Cards with Hero Focus on Predicted) */}
+      {                                                               }
       <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        {/* Metric 1: Registered */}
+        {                          }
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Registered</span>
@@ -64,7 +64,7 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Metric 2: Confirmed */}
+        {                         }
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Confirmed</span>
@@ -80,7 +80,7 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Metric 3: HERO FOCUS - Predicted Attendance */}
+        {                                                 }
         <div className="col-span-2 sm:col-span-1 bg-white p-4 rounded-xl border-2 border-indigo-500 shadow-md relative overflow-hidden flex flex-col justify-between ring-2 ring-indigo-100">
           <div className="absolute top-0 right-0 bg-indigo-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-bl">
             PRIMARY FORECAST
@@ -109,7 +109,7 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Metric 4: Actual Attendance */}
+        {                                 }
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Actual Attendance</span>
@@ -125,7 +125,7 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Metric 5: Prediction Confidence */}
+        {                                     }
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Prediction Confidence</span>
@@ -140,9 +140,9 @@ export default function OrganizerDashboard() {
         </div>
       </section>
 
-      {/* 3. TURNOUT INTELLIGENCE & EXPLAINABLE AI (8:4 SPLIT) */}
+      {                                                          }
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Interactive Multi-Line SVG Chart (8 Cols) */}
+        {                                                     }
         <div className="lg:col-span-8 bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
@@ -165,9 +165,9 @@ export default function OrganizerDashboard() {
             </div>
           </div>
 
-          {/* Interactive Chart Container */}
+          {                                 }
           <div className="relative w-full pt-4 pb-2">
-            {/* Metric Legend */}
+            {                   }
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-4 text-xs font-semibold">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-slate-400"></span>
@@ -187,62 +187,62 @@ export default function OrganizerDashboard() {
               </div>
             </div>
 
-            {/* SVG Multi-Line Chart Canvas */}
+            {                                 }
             <div className="w-full h-56 sm:h-64 relative">
               <svg className="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 800 240">
-                {/* Grid Lines */}
+                {                }
                 <line x1="40" y1="20" x2="780" y2="20" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
                 <line x1="40" y1="75" x2="780" y2="75" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
                 <line x1="40" y1="130" x2="780" y2="130" stroke="#E2E8F0" strokeDasharray="3 3" strokeWidth="1" />
                 <line x1="40" y1="185" x2="780" y2="185" stroke="#E2E8F0" strokeWidth="1" />
 
-                {/* Y-Axis Ticks */}
+                {                  }
                 <text x="30" y="24" textAnchor="end" fontSize="10" fill="#94A3B8" fontFamily="Plus Jakarta Sans">500</text>
                 <text x="30" y="79" textAnchor="end" fontSize="10" fill="#94A3B8" fontFamily="Plus Jakarta Sans">400</text>
                 <text x="30" y="134" textAnchor="end" fontSize="10" fill="#94A3B8" fontFamily="Plus Jakarta Sans">300</text>
                 <text x="30" y="189" textAnchor="end" fontSize="10" fill="#94A3B8" fontFamily="Plus Jakarta Sans">200</text>
 
-                {/* Confidence Band Polygon Fill */}
+                {                                  }
                 <polygon
                   points="100,135 320,118 540,110 740,102 740,116 540,126 320,136 100,150"
                   fill="#4F46E5"
                   fillOpacity="0.10"
                 />
 
-                {/* Line 1: Registered Donors (Slate dashed reference line ~500) */}
+                {                                                                  }
                 <path d="M 100 22 L 320 22 L 540 22 L 740 22" fill="none" stroke="#94A3B8" strokeDasharray="4 4" strokeWidth="2" />
                 <circle cx="100" cy="22" r="3" fill="#94A3B8" />
                 <circle cx="320" cy="22" r="3" fill="#94A3B8" />
                 <circle cx="540" cy="22" r="3" fill="#94A3B8" />
                 <circle cx="740" cy="22" r="4" fill="#94A3B8" />
 
-                {/* Line 2: Confirmed Donors (Blue Step curve from 260 to 382) */}
+                {                                                                }
                 <path d="M 100 152 Q 210 130 320 110 T 540 92 T 740 85" fill="none" stroke="#0284C7" strokeWidth="2.5" />
                 <circle cx="100" cy="152" r="3" fill="#0284C7" />
                 <circle cx="320" cy="110" r="3" fill="#0284C7" />
                 <circle cx="540" cy="92" r="3" fill="#0284C7" />
                 <circle cx="740" cy="85" r="4" fill="#0284C7" />
 
-                {/* Line 3: Predicted Attendance (Dynamic Indigo Curve 290 -> 315 -> 329 -> 341) */}
+                {                                                                                  }
                 <path d="M 100 142 Q 220 128 320 125 T 540 118 T 740 108" fill="none" stroke="#4F46E5" strokeWidth="3" />
                 <circle cx="100" cy="142" r="3.5" fill="#4F46E5" />
                 <circle cx="320" cy="125" r="3.5" fill="#4F46E5" />
                 <circle cx="540" cy="118" r="3.5" fill="#4F46E5" />
                 <circle cx="740" cy="108" r="5" fill="#4F46E5" stroke="#FFFFFF" strokeWidth="2" />
 
-                {/* Line 4: Actual Attendance (Solid Emerald Line tracking to 327) */}
+                {                                                                    }
                 <path d="M 100 185 Q 260 178 320 160 T 540 135 T 740 115" fill="none" stroke="#059669" strokeWidth="2.5" />
                 <circle cx="100" cy="185" r="3" fill="#059669" />
                 <circle cx="320" cy="160" r="3" fill="#059669" />
                 <circle cx="540" cy="135" r="3" fill="#059669" />
                 <circle cx="740" cy="115" r="5" fill="#059669" stroke="#FFFFFF" strokeWidth="2" />
 
-                {/* Vertical Event Day guide */}
+                {                              }
                 <line x1="740" y1="20" x2="740" y2="185" stroke="#6366F1" strokeDasharray="2 2" strokeWidth="1.5" />
               </svg>
             </div>
 
-            {/* Timeline X-Axis Markers */}
+            {                             }
             <div className="grid grid-cols-4 text-center mt-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
               <div>
                 <span className="block font-bold text-slate-800">Registration</span>
@@ -264,10 +264,10 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Right: Explainable AI Panel (4 Cols) */}
+        {                                          }
         <div className="lg:col-span-4 bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            {/* Header */}
+            {            }
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
               <span className="material-symbols-outlined text-indigo-600 text-xl">auto_awesome</span>
               <div>
@@ -276,7 +276,7 @@ export default function OrganizerDashboard() {
               </div>
             </div>
 
-            {/* Insight Callout Box */}
+            {                         }
             <div className="mt-4 p-3 rounded-lg bg-indigo-50/80 border border-indigo-200">
               <div className="flex gap-2">
                 <span className="material-symbols-outlined text-indigo-700 text-base shrink-0 mt-0.5">insights</span>
@@ -287,7 +287,7 @@ export default function OrganizerDashboard() {
               </div>
             </div>
 
-            {/* Behavioral Signal Checklist */}
+            {                                 }
             <div className="mt-4 space-y-2">
               <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200 flex items-start gap-2 text-xs">
                 <span className="material-symbols-outlined text-emerald-600 text-base shrink-0">check_circle</span>
@@ -321,7 +321,7 @@ export default function OrganizerDashboard() {
                 </div>
               </div>
 
-              {/* Attrition Risk Warning */}
+              {                            }
               <div className="p-2 rounded-lg bg-rose-50/70 border border-rose-200 flex items-start gap-2 text-xs">
                 <span className="material-symbols-outlined text-rose-600 text-base shrink-0">warning</span>
                 <div>
@@ -332,7 +332,7 @@ export default function OrganizerDashboard() {
             </div>
           </div>
 
-          {/* Model Calibration Footer */}
+          {                              }
           <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
             <span>Model: Beta-Binomial Posterior v3.4</span>
             <span className="font-semibold text-slate-600">Calibrated today</span>
@@ -340,7 +340,7 @@ export default function OrganizerDashboard() {
         </div>
       </section>
 
-      {/* 4. DONOR ATTENDANCE RISK & RECOMMENDED ACTIONS */}
+      {                                                    }
       <section className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -348,7 +348,7 @@ export default function OrganizerDashboard() {
             <p className="text-xs text-slate-500">Continuous propensity scoring across scheduled cohort</p>
           </div>
 
-          {/* 3 Risk Bucket Summary Pills */}
+          {                                 }
           <div className="flex items-center gap-2">
             <div className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -365,7 +365,7 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        {/* Compact Table */}
+        {                   }
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
@@ -440,7 +440,7 @@ export default function OrganizerDashboard() {
           </table>
         </div>
 
-        {/* View full roster CTA */}
+        {                          }
         <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
           <span className="text-slate-500">Showing top 5 of 500 registered donors</span>
           <button

@@ -1,5 +1,4 @@
-// src/data/mockData.js
-// Mock data source of truth for RaktSetu (Frontend-Only Prototype)
+
 
 export const INITIAL_USER_DONOR = {
   id: 'usr_d4092',
@@ -416,7 +415,6 @@ export const SIMULATION_STEPS = [
   },
 ]
 
-// Grounded Chatbot Knowledge & Guardrail Rules
 export const ASSISTANT_KNOWLEDGE_BASE = [
   {
     triggers: ['where', 'location', 'venue', 'address', 'place', 'direction'],
@@ -464,7 +462,6 @@ export const ASSISTANT_KNOWLEDGE_BASE = [
   },
 ]
 
-// Explicit clinical / medical keywords that trigger the Medical Safety Guardrail
 export const MEDICAL_GUARDRAIL_KEYWORDS = [
   'paracetamol',
   'medicine',

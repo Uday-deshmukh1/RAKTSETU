@@ -1,4 +1,4 @@
-// src/layouts/DonorLayout.jsx
+
 import React from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
@@ -14,10 +14,10 @@ export default function DonorLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f9ff] text-[#0b1c30]">
-      {/* CONSUMER HEADER NAVIGATION */}
+      {                                }
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand Cluster */}
+          {                   }
           <div
             onClick={() => navigate('/donor')}
             className="flex items-center gap-3 shrink-0 cursor-pointer"
@@ -40,7 +40,7 @@ export default function DonorLayout() {
             </div>
           </div>
 
-          {/* Main Navigation Tabs */}
+          {                          }
           <nav aria-label="Donor Portal Navigation" className="hidden md:flex items-center gap-1.5">
             <NavLink
               to="/donor"
@@ -87,7 +87,7 @@ export default function DonorLayout() {
             </NavLink>
           </nav>
 
-          {/* User Profile & Action Strip */}
+          {                                 }
           <div className="flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-2.5 pl-2">
               <div className="w-8 h-8 rounded-full bg-[#cce5ff] text-[#00476e] font-bold text-xs flex items-center justify-center">
@@ -110,7 +110,7 @@ export default function DonorLayout() {
 
             <div className="h-5 w-px bg-slate-200 hidden sm:block"></div>
 
-            {/* Switch to Organizer view quick helper */}
+            {                                           }
             <button
               onClick={() => navigate('/organizer')}
               className="hidden lg:flex items-center gap-1 text-slate-500 hover:text-slate-800 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors"
@@ -120,7 +120,7 @@ export default function DonorLayout() {
               <span>Organizer View</span>
             </button>
 
-            {/* Logout button */}
+            {                   }
             <button
               onClick={handleLogout}
               className="text-slate-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-1 text-xs font-semibold cursor-pointer"
@@ -133,7 +133,7 @@ export default function DonorLayout() {
           </div>
         </div>
 
-        {/* Mobile Sub-Navigation Bar */}
+        {                               }
         <div className="md:hidden flex items-center justify-around border-t border-slate-200 px-2 py-1.5 bg-white">
           <NavLink
             to="/donor"
@@ -170,12 +170,12 @@ export default function DonorLayout() {
         </div>
       </header>
 
-      {/* MAIN CONTENT AREA */}
+      {                       }
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col">
         <Outlet />
       </main>
 
-      {/* DONOR FOOTER */}
+      {                  }
       <footer className="border-t border-slate-200 bg-white py-6 mt-12 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">

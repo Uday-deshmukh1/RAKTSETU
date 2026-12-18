@@ -1,4 +1,4 @@
-// src/pages/donor/RegistrationConsent.jsx
+
 import React, { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
@@ -46,7 +46,7 @@ export default function RegistrationConsent() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* BREADCRUMB & PROGRESS STEPPER */}
+      {                                   }
       <div className="space-y-3">
         <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
           <button onClick={() => navigate('/donor')} className="hover:text-[#0284c7] cursor-pointer">
@@ -60,7 +60,7 @@ export default function RegistrationConsent() {
           <span className="text-slate-900 font-bold">Registration & Consent</span>
         </nav>
 
-        {/* 3-Step Progress Indicator */}
+        {                               }
         <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl text-xs pt-1">
           <div className="flex flex-col border-t-2 border-[#0284c7] pt-2">
             <span className="font-bold text-[#0284c7] flex items-center gap-1">
@@ -94,9 +94,9 @@ export default function RegistrationConsent() {
         </div>
       </div>
 
-      {/* MAIN TWO-COLUMN FORM LAYOUT */}
+      {                                 }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* LEFT COLUMN: REGISTRATION FORM (8 COLS) */}
+        {                                             }
         <div className="lg:col-span-8 space-y-6">
           <div>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e5eeff] text-[#00476e] text-xs font-bold mb-2">
@@ -118,7 +118,7 @@ export default function RegistrationConsent() {
             </div>
           )}
 
-          {/* Drive & Arrival Window Selection Card */}
+          {                                           }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-100 gap-2">
               <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function RegistrationConsent() {
             </div>
           </div>
 
-          {/* Form Inputs Card */}
+          {                      }
           <form id="regForm" onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
             <div className="pb-3 border-b border-slate-100 flex items-center gap-2">
               <span className="material-symbols-outlined text-[#0284c7] text-lg">person</span>
@@ -274,7 +274,7 @@ export default function RegistrationConsent() {
             </div>
           </form>
 
-          {/* Communication Preferences & Consent */}
+          {                                         }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
             <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
@@ -283,7 +283,7 @@ export default function RegistrationConsent() {
               <span className="material-symbols-outlined text-[#0284c7]">mark_chat_read</span>
             </div>
 
-            {/* Channels */}
+            {              }
             <div className="space-y-2 text-xs">
               <label className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-[#f8fafc] cursor-pointer">
                 <input
@@ -323,9 +323,9 @@ export default function RegistrationConsent() {
               </label>
             </div>
 
-            {/* Explicit Separate Consent Controls */}
+            {                                        }
             <div className="pt-3 border-t border-slate-100 space-y-3 text-xs">
-              {/* Mandatory Current Drive Consent */}
+              {                                     }
               <label className="flex items-start gap-3 p-3 rounded-xl bg-sky-50/70 border border-sky-200 cursor-pointer">
                 <input
                   type="checkbox"
@@ -344,7 +344,7 @@ export default function RegistrationConsent() {
                 </div>
               </label>
 
-              {/* Optional Future Drive Communication */}
+              {                                         }
               <label className="flex items-start gap-3 p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 cursor-pointer">
                 <input
                   type="checkbox"
@@ -370,7 +370,7 @@ export default function RegistrationConsent() {
             </div>
           </div>
 
-          {/* Medical Notice Card */}
+          {                         }
           <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3 text-xs">
             <span className="material-symbols-outlined text-[#0284c7] text-xl shrink-0 mt-0.5">health_and_safety</span>
             <div className="space-y-1">
@@ -382,7 +382,7 @@ export default function RegistrationConsent() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: REGISTRATION SUMMARY & SUBMIT (4 COLS) */}
+        {                                                          }
         <div className="lg:col-span-4 space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5 sticky top-20 text-xs">
             <div className="pb-3 border-b border-slate-100">
@@ -407,7 +407,7 @@ export default function RegistrationConsent() {
               </div>
             </div>
 
-            {/* Submit Action */}
+            {                   }
             <div className="pt-3 border-t border-slate-100 space-y-2">
               <button
                 type="submit"

@@ -1,4 +1,4 @@
-// src/pages/donor/MyRegistration.jsx
+
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
@@ -37,7 +37,7 @@ export default function MyRegistration() {
 
   return (
     <div className="space-y-6 pb-16">
-      {/* CANCEL CONFIRMATION MODAL */}
+      {                               }
       {showCancelModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-200">
@@ -68,7 +68,7 @@ export default function MyRegistration() {
         </div>
       )}
 
-      {/* HEADER & ACTIONS */}
+      {                      }
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
@@ -110,10 +110,10 @@ export default function MyRegistration() {
         </div>
       </div>
 
-      {/* 4-STEP LIFECYCLE PROGRESSION BAR */}
+      {                                      }
       <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-xs">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          {/* Step 1: Registered */}
+          {                        }
           <div className="flex items-center gap-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
             <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-base">check</span>
@@ -125,7 +125,7 @@ export default function MyRegistration() {
             </div>
           </div>
 
-          {/* Step 2: Confirmed */}
+          {                       }
           <div className="flex items-center gap-3 p-2.5 rounded-lg bg-white border-2 border-[#0284c7] shadow-xs">
             <div className="relative w-8 h-8 rounded-full bg-[#0284c7] text-white flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-base">event_available</span>
@@ -138,7 +138,7 @@ export default function MyRegistration() {
             </div>
           </div>
 
-          {/* Step 3: Event Day */}
+          {                       }
           <div className="flex items-center gap-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
             <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 text-xs font-bold">
               3
@@ -150,7 +150,7 @@ export default function MyRegistration() {
             </div>
           </div>
 
-          {/* Step 4: Attended */}
+          {                      }
           <div
             className={`flex items-center gap-3 p-2.5 rounded-lg border ${
               activeRegistration.checkedIn
@@ -182,9 +182,9 @@ export default function MyRegistration() {
         </div>
       </div>
 
-      {/* TWO-COLUMN DETAILS GRID */}
+      {                             }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* LEFT COLUMN: DIGITAL QR PASS (5 COLS) */}
+        {                                           }
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-6 flex flex-col items-center text-center space-y-4">
           <div className="w-full flex items-center justify-between pb-3 border-b border-slate-100 text-left">
             <div>
@@ -194,7 +194,7 @@ export default function MyRegistration() {
             <span className="material-symbols-outlined text-[#0284c7]">qr_code_2</span>
           </div>
 
-          {/* QR Viewfinder */}
+          {                   }
           <div className="relative p-5 bg-white border-2 border-slate-200 rounded-2xl shadow-inner max-w-xs w-full flex flex-col items-center">
             <span className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#0284c7] rounded-tl"></span>
             <span className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#0284c7] rounded-tr"></span>
@@ -226,9 +226,9 @@ export default function MyRegistration() {
           </p>
         </div>
 
-        {/* RIGHT COLUMN: DRIVE DETAILS & REMINDER SETTINGS (7 COLS) */}
+        {                                                              }
         <div className="lg:col-span-7 space-y-6">
-          {/* Drive Snapshot Card */}
+          {                         }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
             <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">Drive & Slot Information</h2>
@@ -262,7 +262,7 @@ export default function MyRegistration() {
             </div>
           </div>
 
-          {/* Smart Reminders Status Card */}
+          {                                 }
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-3 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function MyRegistration() {
             </div>
           </div>
 
-          {/* Medical Notice */}
+          {                    }
           <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3 text-xs text-slate-600">
             <span className="material-symbols-outlined text-[#0284c7] text-xl shrink-0 mt-0.5">health_and_safety</span>
             <div>

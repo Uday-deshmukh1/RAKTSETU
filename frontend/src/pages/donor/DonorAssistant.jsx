@@ -40,7 +40,6 @@ export default function DonorAssistant() {
       text: text.trim(),
     };
 
-    // Analyze intent
     const lower = text.toLowerCase();
     const isMedical = clinicalSafetyKeywords.some(kw => lower.includes(kw));
 
@@ -128,7 +127,7 @@ export default function DonorAssistant() {
 
   return (
     <div className="space-y-6">
-      {/* Breadcrumb & Support Header Banner */}
+      {                                        }
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-slate-500 text-xs mb-1.5 font-medium">
@@ -146,7 +145,7 @@ export default function DonorAssistant() {
           </p>
         </div>
 
-        {/* Live Assistant Status Pill */}
+        {                                }
         <div className="inline-flex items-center gap-2 self-start md:self-auto px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-500 opacity-75"></span>
@@ -158,11 +157,11 @@ export default function DonorAssistant() {
         </div>
       </div>
 
-      {/* Main Grid: 65% Main Chat / 35% Sidebar Context */}
+      {                                                    }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start min-w-0">
-        {/* LEFT COLUMN: Main Chat Conversation Area (8 cols on Desktop) */}
+        {                                                                  }
         <section className="lg:col-span-8 flex flex-col bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden min-w-0">
-          {/* Conversation Window Context Bar */}
+          {                                     }
           <div className="px-4 sm:px-6 py-3 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -182,12 +181,12 @@ export default function DonorAssistant() {
             </button>
           </div>
 
-          {/* Scrollable Messages Feed */}
+          {                              }
           <div className="p-4 sm:p-6 space-y-6 flex-1 min-w-0 overflow-y-auto max-h-[640px]">
             {messages.map((msg) => (
               <React.Fragment key={msg.id}>
                 {msg.sender === 'user' ? (
-                  /* User Message Bubble */
+
                   <div className="flex items-start justify-end gap-3 max-w-2xl ml-auto">
                     <div className="space-y-1.5 text-right min-w-0">
                       <div className="flex items-center justify-end gap-2">
@@ -203,7 +202,7 @@ export default function DonorAssistant() {
                     </div>
                   </div>
                 ) : (
-                  /* Assistant Message Bubble */
+
                   <div className="flex items-start gap-3 max-w-2xl">
                     <div className="w-8 h-8 rounded-lg bg-slate-100 text-sky-600 flex-shrink-0 flex items-center justify-center border border-slate-200">
                       <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -217,13 +216,13 @@ export default function DonorAssistant() {
                         <span className="text-xs text-slate-400">{msg.time}</span>
                       </div>
 
-                      {/* Initial Greeting */}
+                      {                      }
                       {msg.isInitial && (
                         <>
                           <div className="p-4 rounded-xl rounded-tl-xs bg-slate-50 border border-slate-200 text-slate-800 text-sm leading-relaxed">
                             {msg.text}
                           </div>
-                          {/* Suggested prompt chips */}
+                          {                            }
                           <div className="pt-1">
                             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Suggested Quick Inquiries</p>
                             <div className="flex flex-wrap gap-2">
@@ -241,21 +240,21 @@ export default function DonorAssistant() {
                         </>
                       )}
 
-                      {/* Medical Guardrail Response */}
+                      {                                }
                       {msg.isGuardrail && (
                         <div className="p-4 sm:p-5 rounded-xl rounded-tl-xs bg-rose-50/70 border-2 border-rose-300 text-slate-900 space-y-3 relative overflow-hidden">
-                          {/* Safety Badge Banner */}
+                          {                         }
                           <div className="flex items-center gap-2 text-rose-800">
                             <span className="material-symbols-outlined text-[20px] text-rose-600 font-semibold">
                               verified_user
                             </span>
                             <span className="text-sm font-bold">Medical Guardrail Activated</span>
                           </div>
-                          {/* Message Content */}
+                          {                     }
                           <p className="text-sm leading-relaxed text-slate-800">
                             {msg.text}
                           </p>
-                          {/* Action CTAs */}
+                          {                 }
                           <div className="flex flex-wrap items-center gap-2 pt-1">
                             <a
                               href="https://nbtc.mohfw.gov.in"
@@ -274,7 +273,7 @@ export default function DonorAssistant() {
                               <span>Contact Venue Medical Desk</span>
                             </a>
                           </div>
-                          {/* Policy Source Footer */}
+                          {                          }
                           <div className="pt-2 border-t border-rose-200/80 flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                             <span className="material-symbols-outlined text-[14px]">policy</span>
                             <span>Verified Policy: Medical Safety Guardrail &amp; Clinical Jurisdiction Separation</span>
@@ -282,14 +281,14 @@ export default function DonorAssistant() {
                         </div>
                       )}
 
-                      {/* Drive Info Response with Structured Metadata Card */}
+                      {                                                       }
                       {msg.isDriveInfo && (
                         <div className="p-4 rounded-xl rounded-tl-xs bg-slate-50 border border-slate-200 text-slate-800 text-sm space-y-3">
                           <p>
                             Your registered drive is the <strong className="font-bold text-slate-900">{msg.driveDetails.name}</strong> on <strong className="font-bold text-slate-900">{registeredDrive.date}</strong>, from <strong className="font-bold text-slate-900">{registeredDrive.time}</strong> at <strong className="font-bold text-slate-900">{registeredDrive.venue}, {registeredDrive.city}</strong>.
                           </p>
 
-                          {/* Metadata Card inside message */}
+                          {                                  }
                           <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
                             <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
                               <div>
@@ -316,7 +315,7 @@ export default function DonorAssistant() {
                             </div>
                           </div>
 
-                          {/* Grounding Source Tag */}
+                          {                          }
                           <div className="pt-1 flex items-center gap-1.5 text-xs text-sky-700 font-semibold">
                             <span className="material-symbols-outlined text-[16px] text-sky-600">verified</span>
                             <span>Source: RaktSetu Drive Information (Verified Node RC-MH-01)</span>
@@ -324,7 +323,7 @@ export default function DonorAssistant() {
                         </div>
                       )}
 
-                      {/* QR Info Response */}
+                      {                      }
                       {msg.isQrInfo && (
                         <div className="p-4 rounded-xl rounded-tl-xs bg-slate-50 border border-slate-200 text-slate-800 text-sm space-y-3">
                           <p>{msg.text}</p>
@@ -340,7 +339,7 @@ export default function DonorAssistant() {
                         </div>
                       )}
 
-                      {/* General Non-Initial Response */}
+                      {                                  }
                       {!msg.isInitial && !msg.isGuardrail && !msg.isDriveInfo && !msg.isQrInfo && (
                         <div className="p-4 rounded-xl rounded-tl-xs bg-slate-50 border border-slate-200 text-slate-800 text-sm leading-relaxed">
                           {msg.text}
@@ -351,7 +350,7 @@ export default function DonorAssistant() {
                         </div>
                       )}
 
-                      {/* Feedback Rating */}
+                      {                     }
                       {!msg.isInitial && (
                         <div className="flex items-center gap-3 px-1 text-slate-500 text-xs">
                           <span>{msg.isGuardrail ? "Did this guide you to the right protocol?" : "Was this helpful?"}</span>
@@ -384,7 +383,7 @@ export default function DonorAssistant() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Sticky Chat Input Area */}
+          {                            }
           <div className="p-3 sm:p-4 bg-white border-t border-slate-200">
             <form
               onSubmit={(e) => {
@@ -420,7 +419,7 @@ export default function DonorAssistant() {
                 </div>
               </div>
 
-              {/* Disclaimer footnote */}
+              {                         }
               <div className="flex items-center justify-between px-1 text-slate-500 text-xs">
                 <span className="flex items-center gap-1">
                   <span className="material-symbols-outlined text-[14px]">info</span>
@@ -434,9 +433,9 @@ export default function DonorAssistant() {
           </div>
         </section>
 
-        {/* RIGHT COLUMN: Context & Guardrails (4 cols on Desktop) */}
+        {                                                            }
         <aside className="lg:col-span-4 space-y-6 min-w-0">
-          {/* 1. Medical Screening & Jurisdiction Notice Card */}
+          {                                                     }
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs relative overflow-hidden">
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex-shrink-0 flex items-center justify-center border border-sky-100">
@@ -463,7 +462,7 @@ export default function DonorAssistant() {
             </div>
           </div>
 
-          {/* 2. Browse Help Topics (Interactive Quick Inquiries) */}
+          {                                                         }
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-sm font-bold text-slate-900">Browse Help Topics</h3>
@@ -503,13 +502,13 @@ export default function DonorAssistant() {
             </ul>
           </div>
 
-          {/* 3. System Transparency / How Assistant Works Card */}
+          {                                                       }
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
               <span className="material-symbols-outlined text-sky-600 text-[20px]">account_tree</span>
               <h3 className="text-sm font-bold text-slate-900">How RaktSetu Assistant Works</h3>
             </div>
-            {/* Flow Steps */}
+            {                }
             <div className="mt-4 space-y-3">
               {[
                 { step: '1', title: 'Donor Query', desc: 'You ask a question about your drive or pass.' },
@@ -528,7 +527,7 @@ export default function DonorAssistant() {
                 </div>
               ))}
             </div>
-            {/* Transparency subtext */}
+            {                          }
             <div className="mt-4 pt-3.5 border-t border-slate-100 bg-slate-50/80 p-3 rounded-lg">
               <p className="text-[11px] text-slate-500 leading-normal">
                 Responses are strictly grounded in verified civic drive information and official protocols. No personal medical records are retained.
@@ -536,7 +535,7 @@ export default function DonorAssistant() {
             </div>
           </div>
 
-          {/* 4. Direct Venue Help */}
+          {                          }
           <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-5 text-white shadow-xs">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-sky-400 text-[20px]">contact_support</span>
