@@ -20,3 +20,11 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+.venv/
+*.db
+*.db-*
+.raktsetu-secret
+
+frontend/test-results/
+frontend/playwright-report/

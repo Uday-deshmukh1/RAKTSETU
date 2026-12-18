@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.models import Registration, Drive, Donor
-from ..core.deps import get_current_user
+from ..core.deps import get_current_user, require_drive_owner
 from ..services.prediction import update_registration_probability, prediction_interval
 from ..utils.responses import ok, err
 
@@ -15,7 +15,7 @@ def drive_prediction(
     db: Session = Depends(get_db),
     user: dict = Depends(get_current_user),
 ):
-    drive = db.get(Drive, drive_id)
+    drive = require_drive_owner(db, drive_id, user)
     if not drive:
         return err("NOT_FOUND", "Drive not found", 404)
     regs = db.query(Registration).filter(Registration.drive_id == drive_id).all()
@@ -49,6 +49,7 @@ def registration_prediction(
     reg = db.get(Registration, registration_id)
     if not reg:
         return err("NOT_FOUND", "Registration not found", 404)
+    require_drive_owner(db, reg.drive_id, user)
     update_registration_probability(db, reg.id)
     db.refresh(reg)
     interval = prediction_interval(reg, confidence)

@@ -1,99 +1,95 @@
 # RaktSetu
 
-A blood-donation mobilisation prototype combining donor registration, organiser dashboards, QR check-in and turnout estimation.
+API-backed blood-donation drive coordination: publish a drive, register with consent, confirm attendance, and record check-in using a donor receipt.
 
-**Project context:** HACKRONYX 2.0 final round · Team Vortex.
+Built for HACKRONYX 2.0 by Team Vortex. The original team credited Devanshu for frontend work, Uday and Ayush for backend work, and Ayush for prediction, reminders and chat.
 
-## The problem
+## Why this project exists
 
-Registration counts do not tell organisers how many donors will actually arrive. Planning also depends on confirmations, reminders, available time slots and check-in information. RaktSetu explores a coordinated workflow for those activities.
+A registration total is not an attendance total. Organisers need capacity limits, a usable donor roster, and a reliable way to distinguish commitments from actual arrivals. RaktSetu connects those steps in one workflow.
 
-## Current implementation
+## Demonstrate the complete workflow
 
-| Area | Status |
+1. Start the API and frontend using the commands below.
+2. At `/`, create an organiser account and publish a drive.
+3. Open its registration link in a separate browser session. Register a donor and confirm attendance from the receipt.
+4. In the organiser session, choose **Manage attendance**. Check in the donor from the roster or paste the JSON printed below the donor's QR code.
+5. Refresh both applications. Drive, donor and attendance records persist in the database; repeat check-ins are rejected.
+
+The home page is connected to the API. The separate `/donor` and `/organizer` interfaces retain the original browser-local demonstration screens and are labelled as a UI demo in the home navigation.
+
+## Technology and architecture
+
+| Layer | Implementation |
 | --- | --- |
-| Donor interface | Drive browsing, registration, confirmation and assistant screens |
-| Organiser interface | Drive management, donor lists, analytics, reminders and check-in screens |
-| Frontend state | Mock fixtures and browser-local storage |
-| Backend | FastAPI routes, SQLAlchemy models, JWT helpers and QR services |
-| Turnout estimation | Beta-distribution-based scoring service with hand-set signal weights |
-| End-to-end integration | Frontend context currently operates on demo data; API wiring remains work to complete |
+| Interface | React 19, Vite, React Router, QRCodeSVG |
+| API | FastAPI, Pydantic validation, SQLAlchemy |
+| Database | SQLite by default; PostgreSQL configurable through `DATABASE_URL` |
+| Authentication | bcrypt passwords; signed, expiring JWTs; database-backed organiser ownership checks |
+| Attendance estimates | SciPy Beta distribution with hand-set signal weights |
 
-The frontend starts with a demo donor identity. Role switching is a preview, not proof of authenticated access to the backend.
+```text
+React connected workspace -> FastAPI /api/v1 -> SQLAlchemy -> SQLite/PostgreSQL
+                           -> JWT role + resource ownership checks
+```
 
-## Tech stack
+Drive creation, donor registration, confirmation and attendance use real API requests. Donors receive a scoped session; knowing a phone number does not grant permission to overwrite an existing donor. Staff endpoints check the drive owner, and donor tokens cannot be used as staff credentials. Registration capacity is checked inside a database transaction with a drive lock.
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React 19, Vite 8, Tailwind CSS 4, React Router |
-| Visualisation and QR | Recharts, qrcode.react, html5-qrcode |
-| API | Python, FastAPI, Uvicorn, Pydantic |
-| Persistence | PostgreSQL, SQLAlchemy, psycopg2 |
-| Auth utilities | python-jose and passlib/bcrypt |
-| Estimation | SciPy Beta distribution |
+## Local setup
 
-## Run the frontend demo
-
-Use Node.js and npm compatible with the committed Vite version.
+Use Python 3.11+ and Node.js 22.12+ (Node.js 24 recommended). From the repository root, create a virtual environment and install the API dependencies:
 
 ```sh
-git clone https://github.com/Uday-deshmukh1/RAKTSETU.git
-cd RAKTSETU/frontend
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
+```
+
+No database account is required locally. Startup creates `backend/raktsetu.db` and a persistent random signing key in `backend/.raktsetu-secret`; both are ignored by Git. Run backend commands from `backend/`. API docs: http://127.0.0.1:8000/docs.
+
+In another terminal:
+
+```sh
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The demo can be explored independently of the API.
-
-## Run the backend
-
-Install PostgreSQL and create a database for the application. From `backend/`, create and activate a Python virtual environment, then:
-
-```sh
-python -m pip install -r requirements.txt
-```
-
-Copy `backend/.env.example` to `backend/.env`. Set `DATABASE_URL` to the reachable database and replace `SECRET_KEY` with a strong local value. Check `CORS_ORIGINS` and `FRONTEND_URL` against your frontend address. Optional LLM and Supabase configuration is described in the example file.
-
-From `backend/`:
-
-```sh
-uvicorn app.main:app --reload
-```
-
-- API explorer: `http://localhost:8000/docs`
-- Health endpoint: `http://localhost:8000/health`
-- Route prefix: `/api/v1`
-
-Startup creates database tables through SQLAlchemy, so database access is required before the API can start successfully. Starting both services does not itself replace the frontend's mock state with API calls.
+Open http://localhost:5173. The frontend defaults to `http://127.0.0.1:8000/api/v1`. Override `VITE_API_URL` using `frontend/.env.example` if needed. Optional backend settings are documented in `backend/.env.example`; production deployments must configure a stable random `SECRET_KEY`, explicit allowed origins, HTTPS and a backed-up database.
 
 ## Repository guide
 
-| Path | Responsibility |
+| Path | Purpose |
 | --- | --- |
-| [frontend/src/pages/](frontend/src/pages/) | Donor and organiser screens |
-| [frontend/src/context/AppContext.jsx](frontend/src/context/AppContext.jsx) | Demo actions and browser storage |
-| [frontend/src/data/mockData.js](frontend/src/data/mockData.js) | Example records |
-| [frontend/README.md](frontend/README.md) | Frontend development guide |
-| [backend/routes.md](backend/routes.md) | API contract |
-| [backend/app/routers/](backend/app/routers/) | HTTP endpoints by module |
-| [backend/app/models/](backend/app/models/) | Database models |
-| [backend/app/schemas/](backend/app/schemas/) | Request/response models |
-| [backend/app/services/](backend/app/services/) | Prediction, QR and audit logic |
-| [backend/app/core/](backend/app/core/) | Authentication helpers and dependencies |
+| `frontend/src/LiveWorkspace.jsx` | Connected registration and organiser workflow |
+| `frontend/src/pages/`, `context/`, `data/` | Original demo screens and fixtures |
+| `backend/app/routers/` | HTTP endpoints and resource access checks |
+| `backend/app/models/` | Persistent entities |
+| `backend/app/core/` | Authentication and ownership dependencies |
+| `backend/tests/test_api.py` | Database-backed API regression tests |
 
-## Engineering focus
+## Verification
 
-The prediction service updates an attendance probability using confirmation and engagement signals, then sums registration probabilities for a drive estimate. Its priors and weights are hand-set; the code does not establish trained-model accuracy or calibrated real-world turnout.
+```sh
+# backend/, with its virtual environment activated
+python -m unittest discover -s tests -v
+# frontend/
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
 
-The next engineering milestone is a complete API-backed registration-to-check-in flow, followed by permission tests, durable audit behaviour and validation of turnout estimates.
+The browser test exercises the connected workflow against a disposable API database, including receipt and attendance persistence after refresh.
 
-## Development checks
+The integration suite covers the registration-to-dashboard workflow, capacity, consent withdrawal, repeated check-in, invalid input, private roster access and donor/staff privilege boundaries. Tests create a disposable SQLite database. PostgreSQL concurrency and deployed infrastructure need separate environment-specific verification.
 
-From `frontend/`, use `npm run lint`, `npm run build` and `npm run preview`. For the backend, inspect the route contract and exercise the API against a disposable development database. These are suggested checks, not claims that the application has passed a full end-to-end test suite.
+## Scope and engineering tradeoffs
 
-## Team and scope
-
-The original project documentation assigns frontend work to Devanshu and backend work to Uday and Ayush, with prediction, reminders and chat assigned to Ayush.
-
-RaktSetu focuses on mobilisation and attendance coordination. It does not provide medical eligibility decisions, screening, diagnosis, blood inventory management or medical records.
+- The QR contains donor and drive IDs; check-in still requires the owning organiser's authenticated session. The connected screen accepts decoded QR content and roster check-in, not camera scanning.
+- Donor sessions are stored in session storage. The latest receipt survives a tab refresh. Phone verification and lost-session recovery are not implemented, so this is a local demonstrator rather than an unattended public service.
+- Communication consent currently belongs to the donor record and applies across that donor's registrations. Per-drive consent records are a future schema improvement.
+- Reminder delivery is not connected to an SMS/email provider. Turnout estimates are heuristic, not a trained or clinically validated model.
+- Medical eligibility and screening remain the responsibility of qualified camp staff. This application coordinates registration and attendance.
